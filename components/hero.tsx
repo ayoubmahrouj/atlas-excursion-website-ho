@@ -18,19 +18,11 @@ export function Hero() {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <Image
-          src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?q=80&w=2067"
-          alt="Agafay Desert Marrakech"
-          fill
-          className="object-cover"
-          priority
-        />
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+      {/* Background */}
+      <div className="absolute inset-0 bg-background">
         {/* Gold gradient accent */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#C9A227]/10 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#C9A227]/5 via-transparent to-transparent" />
       </div>
 
       {/* Content */}
