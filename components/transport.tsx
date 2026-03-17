@@ -1,26 +1,28 @@
 "use client"
 
 import Image from "next/image"
+import { ArrowRight, Shield, Clock, Star } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { Button } from "@/components/ui/button"
-import { Car, User, Clock, MessageCircle } from "lucide-react"
 
 const WHATSAPP_NUMBER = "212657193326"
 
 export function Transport() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
-  const whatsappMessage = t("transport.whatsapp")
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
+  const handleWhatsApp = () => {
+    const message = t("transport.whatsapp")
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+    window.open(url, "_blank")
+  }
 
   const features = [
     {
-      icon: Car,
+      icon: Shield,
       title: t("transport.features.comfort"),
       desc: t("transport.features.comfort.desc"),
     },
     {
-      icon: User,
+      icon: Star,
       title: t("transport.features.driver"),
       desc: t("transport.features.driver.desc"),
     },
@@ -32,71 +34,70 @@ export function Transport() {
   ]
 
   return (
-    <section id="transport" className="py-24 bg-[#0B0B0B] relative overflow-hidden">
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(#C9A227 1px, transparent 1px)`,
-          backgroundSize: '50px 50px'
-        }} />
-      </div>
+    <section id="transport" className="py-24 lg:py-32 bg-secondary">
+      <div className="container mx-auto px-6 lg:px-12">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Image */}
+          <div className="relative">
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1200"
+                alt="Mercedes V-Class VIP Transport"
+                fill
+                className="object-cover"
+              />
+            </div>
+            {/* Floating Element */}
+            <div className="absolute -bottom-6 -right-6 lg:-right-12 bg-card p-6 lg:p-8 shadow-2xl">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 bg-accent flex items-center justify-center">
+                  <span className="text-2xl font-display font-medium text-accent-foreground">24/7</span>
+                </div>
+                <div>
+                  <div className="font-medium">{language === "fr" ? "Service" : "Service"}</div>
+                  <div className="text-sm text-muted-foreground">{language === "fr" ? "Disponible" : "Available"}</div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
-          <div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 gold-text-glow">
-              {t("transport.title")}
-            </h2>
-            <p className="text-[#C9A227] text-xl mb-6">
-              {t("transport.subtitle")}
-            </p>
-            <p className="text-white/70 text-lg mb-8">
+          <div className="space-y-8">
+            <div>
+              <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">
+                {language === "fr" ? "Transport Premium" : "Premium Transport"}
+              </span>
+              <h2 className="font-display text-4xl lg:text-5xl xl:text-6xl mt-4 tracking-[-0.02em]">
+                {t("transport.title")}
+              </h2>
+            </div>
+
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
               {t("transport.desc")}
             </p>
 
             {/* Features */}
-            <div className="space-y-6 mb-8">
+            <div className="space-y-6 pt-4">
               {features.map((feature, index) => (
                 <div key={index} className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#C9A227]/10 border border-[#C9A227]/30 flex items-center justify-center">
-                    <feature.icon className="h-6 w-6 text-[#C9A227]" />
+                  <div className="w-12 h-12 border border-border flex items-center justify-center flex-shrink-0">
+                    <feature.icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-white font-semibold mb-1">{feature.title}</h3>
-                    <p className="text-white/60 text-sm">{feature.desc}</p>
+                    <h3 className="font-medium text-lg">{feature.title}</h3>
+                    <p className="text-muted-foreground">{feature.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* CTA */}
-            <Button
-              asChild
-              size="lg"
-              className="bg-[#C9A227] hover:bg-[#D4AF37] text-black font-semibold px-8 gold-glow-hover transition-all duration-300"
+            <button
+              onClick={handleWhatsApp}
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-foreground text-background text-sm tracking-[0.15em] uppercase hover:gap-5 transition-all mt-4"
             >
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="mr-2 h-5 w-5" />
-                {t("transport.cta")}
-              </a>
-            </Button>
-          </div>
-
-          {/* Image */}
-          <div className="relative">
-            <div className="gold-border rounded-lg overflow-hidden gold-glow">
-              <Image
-                src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=2070"
-                alt="Mercedes V-Class Luxury Transport"
-                width={600}
-                height={400}
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            {/* Decorative elements */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 border border-[#C9A227]/30 rounded-lg" />
-            <div className="absolute -bottom-4 -left-4 w-32 h-32 border border-[#C9A227]/20 rounded-lg" />
+              {t("transport.cta")}
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
           </div>
         </div>
       </div>

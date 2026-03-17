@@ -1,126 +1,122 @@
 "use client"
 
+import { ArrowRight, Check } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { Button } from "@/components/ui/button"
-import { Plane, Map, Sparkles, MessageCircle, Check } from "lucide-react"
 
 const WHATSAPP_NUMBER = "212657193326"
 
 export function Pricing() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
-  const whatsappMessage = t("pricing.whatsapp")
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
+  const handleWhatsApp = () => {
+    const message = t("pricing.whatsapp")
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+    window.open(url, "_blank")
+  }
 
   const plans = [
     {
-      icon: Plane,
-      title: t("pricing.airport.title"),
+      name: t("pricing.airport.title"),
+      price: "25",
       desc: t("pricing.airport.desc"),
-      price: t("pricing.airport.price"),
-      features: [
-        "Marrakech Menara Airport",
-        "Mercedes V-Class",
-        "Meet & Greet",
-        "24/7 Service",
-      ],
+      features: language === "fr" 
+        ? ["Accueil personnalise", "Aide bagages", "Vehicule climatise", "Trajet direct"]
+        : ["Personal welcome", "Luggage help", "Air-conditioned", "Direct transfer"],
     },
     {
-      icon: Map,
-      title: t("pricing.tours.title"),
+      name: t("pricing.tours.title"),
+      price: "80",
       desc: t("pricing.tours.desc"),
-      price: t("pricing.tours.price"),
-      features: [
-        "Professional Driver",
-        "Flexible Itinerary",
-        "All Inclusive",
-        "Private Tour",
-      ],
-      featured: true,
+      popular: true,
+      features: language === "fr"
+        ? ["Chauffeur prive", "Vehicule premium", "Itineraire flexible", "Guide local inclus"]
+        : ["Private driver", "Premium vehicle", "Flexible route", "Local guide included"],
     },
     {
-      icon: Sparkles,
-      title: t("pricing.custom.title"),
+      name: t("pricing.custom.title"),
+      price: language === "fr" ? "Devis" : "Quote",
       desc: t("pricing.custom.desc"),
-      price: t("pricing.custom.price"),
-      features: [
-        "Multi-day Tours",
-        "Luxury Hotels",
-        "VIP Experience",
-        "Concierge Service",
-      ],
+      features: language === "fr"
+        ? ["Circuit sur mesure", "Multi-jours", "Services VIP", "Conciergerie 24/7"]
+        : ["Custom itinerary", "Multi-day", "VIP services", "24/7 concierge"],
     },
   ]
 
   return (
-    <section id="pricing" className="py-24 bg-black relative">
-      <div className="absolute inset-0 bg-gradient-to-t from-[#C9A227]/5 via-transparent to-transparent" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="pricing" className="py-24 lg:py-32">
+      <div className="container mx-auto px-6 lg:px-12">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 gold-text-glow">
+        <div className="text-center max-w-2xl mx-auto mb-16 lg:mb-24">
+          <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">
+            {language === "fr" ? "Tarification" : "Pricing"}
+          </span>
+          <h2 className="font-display text-4xl lg:text-5xl xl:text-6xl mt-4 tracking-[-0.02em]">
             {t("pricing.title")}
           </h2>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-lg mt-6">
             {t("pricing.subtitle")}
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent mx-auto mt-6" />
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {plans.map((plan, index) => (
             <div
               key={index}
-              className={`relative gold-border rounded-xl p-8 bg-[#0B0B0B] transition-all duration-500 hover:translate-y-[-4px] ${
-                plan.featured ? "gold-glow" : "gold-glow-hover"
+              className={`relative p-8 lg:p-10 transition-all duration-300 hover:-translate-y-2 ${
+                plan.popular 
+                  ? "bg-foreground text-background" 
+                  : "bg-card border border-border hover:border-foreground"
               }`}
             >
-              {plan.featured && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#C9A227] text-black px-4 py-1 rounded-full text-sm font-semibold">
-                  Popular
+              {plan.popular && (
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-4 py-1 text-xs tracking-[0.2em] uppercase">
+                  {language === "fr" ? "Populaire" : "Popular"}
                 </div>
               )}
 
-              {/* Icon */}
-              <div className="w-16 h-16 rounded-full bg-[#C9A227]/10 border border-[#C9A227]/30 flex items-center justify-center mb-6">
-                <plan.icon className="h-8 w-8 text-[#C9A227]" />
-              </div>
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-xl font-medium tracking-wide">{plan.name}</h3>
+                  <p className={`text-sm mt-2 ${plan.popular ? "text-background/70" : "text-muted-foreground"}`}>
+                    {plan.desc}
+                  </p>
+                </div>
 
-              {/* Title & Description */}
-              <h3 className="text-2xl font-bold text-white mb-2">{plan.title}</h3>
-              <p className="text-white/60 mb-4">{plan.desc}</p>
+                <div className="flex items-baseline gap-1">
+                  {typeof plan.price === "string" && !isNaN(Number(plan.price)) ? (
+                    <>
+                      <span className="font-display text-5xl lg:text-6xl">{plan.price}</span>
+                      <span className={`text-lg ${plan.popular ? "text-background/70" : "text-muted-foreground"}`}>&#8364;</span>
+                    </>
+                  ) : (
+                    <span className="font-display text-3xl lg:text-4xl">{plan.price}</span>
+                  )}
+                </div>
 
-              {/* Price */}
-              <div className="text-3xl font-bold text-[#C9A227] mb-6">
-                {plan.price}
-              </div>
+                <ul className="space-y-4 pt-4 border-t border-current/10">
+                  {plan.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-center gap-3">
+                      <Check className={`w-5 h-5 flex-shrink-0 ${plan.popular ? "text-background" : "text-accent"}`} />
+                      <span className={`text-sm ${plan.popular ? "text-background/80" : "text-muted-foreground"}`}>
+                        {feature}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-              {/* Features */}
-              <ul className="space-y-3 mb-8">
-                {plan.features.map((feature, i) => (
-                  <li key={i} className="flex items-center text-white/70">
-                    <Check className="h-5 w-5 text-[#C9A227] mr-3 flex-shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA */}
-              <Button
-                asChild
-                className={`w-full ${
-                  plan.featured
-                    ? "bg-[#C9A227] hover:bg-[#D4AF37] text-black"
-                    : "bg-transparent border border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227] hover:text-black"
-                } font-semibold transition-all duration-300`}
-              >
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="mr-2 h-4 w-4" />
+                <button
+                  onClick={handleWhatsApp}
+                  className={`group w-full inline-flex items-center justify-center gap-3 px-6 py-4 text-sm tracking-[0.15em] uppercase transition-all ${
+                    plan.popular
+                      ? "bg-background text-foreground hover:bg-background/90"
+                      : "bg-foreground text-background hover:bg-foreground/90"
+                  }`}
+                >
                   {t("pricing.cta")}
-                </a>
-              </Button>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </div>
             </div>
           ))}
         </div>

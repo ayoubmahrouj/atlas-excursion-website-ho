@@ -1,55 +1,61 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
+import Image from "next/image"
+import { Instagram } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { Instagram, Phone, MessageCircle } from "lucide-react"
-
-const WHATSAPP_NUMBER = "212657193326"
-const PHONE_NUMBER = "+212 657 193 326"
-const INSTAGRAM_URL = "https://www.instagram.com/atlas_excursion_tours"
 
 export function Footer() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   const navLinks = [
-    { key: "nav.home", href: "#home" },
-    { key: "nav.excursions", href: "#excursions" },
-    { key: "nav.transport", href: "#transport" },
-    { key: "nav.pricing", href: "#pricing" },
-    { key: "nav.reviews", href: "#reviews" },
-    { key: "nav.contact", href: "#contact" },
+    { href: "#excursions", label: t("nav.excursions") },
+    { href: "#transport", label: t("nav.transport") },
+    { href: "#pricing", label: t("nav.pricing") },
+    { href: "#reviews", label: t("nav.reviews") },
+    { href: "#contact", label: t("nav.contact") },
   ]
 
   return (
-    <footer className="bg-[#0B0B0B] border-t border-[#C9A227]/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-4 gap-12">
-          {/* Logo & Description */}
-          <div className="md:col-span-2">
+    <footer className="bg-foreground text-background">
+      {/* Main Footer */}
+      <div className="container mx-auto px-6 lg:px-12 py-16 lg:py-24">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+          {/* Brand */}
+          <div className="lg:col-span-2 space-y-6">
             <Image
               src="/logo.jpeg"
-              alt="Atlas Excursion Tours"
-              width={180}
-              height={90}
-              className="h-20 w-auto mb-6"
+              alt="Atlas Excursion"
+              width={150}
+              height={75}
+              className="h-16 w-auto brightness-0 invert"
             />
-            <p className="text-white/60 max-w-md leading-relaxed">
+            <p className="text-background/70 max-w-md leading-relaxed">
               {t("footer.description")}
             </p>
+            <div className="flex items-center gap-4">
+              <a
+                href="https://instagram.com/atlas_excursion_tours"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 border border-background/30 flex items-center justify-center hover:bg-background hover:text-foreground transition-colors"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-[#C9A227] font-semibold mb-6">{t("footer.quicklinks")}</h3>
-            <ul className="space-y-3">
+            <h4 className="text-sm tracking-[0.2em] uppercase mb-6">{t("footer.quicklinks")}</h4>
+            <ul className="space-y-4">
               {navLinks.map((link) => (
-                <li key={link.key}>
+                <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/60 hover:text-[#C9A227] transition-colors"
+                    className="text-background/70 hover:text-background transition-colors hover-line"
                   >
-                    {t(link.key)}
+                    {link.label}
                   </Link>
                 </li>
               ))}
@@ -58,70 +64,27 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-[#C9A227] font-semibold mb-6">{t("footer.contact")}</h3>
-            <ul className="space-y-4">
-              <li>
-                <a
-                  href={`tel:${PHONE_NUMBER.replace(/\s/g, "")}`}
-                  className="flex items-center gap-3 text-white/60 hover:text-[#C9A227] transition-colors"
-                >
-                  <Phone className="h-5 w-5" />
-                  {PHONE_NUMBER}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-white/60 hover:text-[#C9A227] transition-colors"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-white/60 hover:text-[#C9A227] transition-colors"
-                >
-                  <Instagram className="h-5 w-5" />
-                  @atlas_excursion_tours
-                </a>
-              </li>
+            <h4 className="text-sm tracking-[0.2em] uppercase mb-6">{t("footer.contact")}</h4>
+            <ul className="space-y-4 text-background/70">
+              <li>Marrakech, Morocco</li>
+              <li>+212 657 193 326</li>
+              <li>contact@atlasexcursion.com</li>
             </ul>
-
-            {/* Social Icons */}
-            <div className="flex gap-4 mt-6">
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-[#C9A227]/10 border border-[#C9A227]/30 flex items-center justify-center text-[#C9A227] hover:bg-[#C9A227] hover:text-black transition-all duration-300"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-[#C9A227]/10 border border-[#C9A227]/30 flex items-center justify-center text-[#C9A227] hover:bg-[#C9A227] hover:text-black transition-all duration-300"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle className="h-5 w-5" />
-              </a>
-            </div>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-[#C9A227]/20 mt-12 pt-8 text-center">
-          <p className="text-white/40 text-sm">
-            © {new Date().getFullYear()} Atlas Excursion Tours. {t("footer.rights")}
-          </p>
+      {/* Bottom Bar */}
+      <div className="border-t border-background/10">
+        <div className="container mx-auto px-6 lg:px-12 py-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-background/50">
+            <div>
+              {new Date().getFullYear()} Atlas Excursion. {t("footer.rights")}
+            </div>
+            <div className="flex items-center gap-6">
+              <span>{language === "fr" ? "Marrakech, Maroc" : "Marrakech, Morocco"}</span>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

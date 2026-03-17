@@ -1,106 +1,104 @@
 "use client"
 
+import { Phone, MapPin, Clock, ArrowRight } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { Button } from "@/components/ui/button"
-import { MessageCircle, Phone, MapPin, Clock, Instagram } from "lucide-react"
 
 const WHATSAPP_NUMBER = "212657193326"
-const PHONE_NUMBER = "+212 657 193 326"
-const INSTAGRAM_URL = "https://www.instagram.com/atlas_excursion_tours"
 
 export function Contact() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
-  const whatsappMessage = t("contact.general.whatsapp")
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
-
-  const contactInfo = [
-    {
-      icon: MapPin,
-      label: t("contact.location"),
-      value: "Marrakech, Morocco",
-    },
-    {
-      icon: Clock,
-      label: t("contact.available"),
-      value: "24/7",
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: PHONE_NUMBER,
-      href: `tel:${PHONE_NUMBER.replace(/\s/g, "")}`,
-    },
-    {
-      icon: MessageCircle,
-      label: t("contact.whatsapp"),
-      value: PHONE_NUMBER,
-      href: whatsappUrl,
-    },
-    {
-      icon: Instagram,
-      label: "Instagram",
-      value: "@atlas_excursion_tours",
-      href: INSTAGRAM_URL,
-    },
-  ]
+  const handleWhatsApp = () => {
+    const message = t("contact.general.whatsapp")
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+    window.open(url, "_blank")
+  }
 
   return (
-    <section id="contact" className="py-24 bg-black relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#C9A227]/5 via-transparent to-transparent" />
+    <section id="contact" className="py-24 lg:py-32">
+      <div className="container mx-auto px-6 lg:px-12">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+          {/* Left Content */}
+          <div className="space-y-8">
+            <div>
+              <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">
+                {language === "fr" ? "Contactez-nous" : "Get in Touch"}
+              </span>
+              <h2 className="font-display text-4xl lg:text-5xl xl:text-6xl mt-4 tracking-[-0.02em]">
+                {t("contact.title")}
+              </h2>
+            </div>
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 gold-text-glow">
-            {t("contact.title")}
-          </h2>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">
-            {t("contact.subtitle")}
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent mx-auto mt-6" />
-        </div>
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
+              {t("contact.subtitle")}
+            </p>
 
-        {/* Contact Card */}
-        <div className="gold-border rounded-2xl p-8 md:p-12 bg-[#0B0B0B] gold-glow">
-          {/* Contact Info Grid */}
-          <div className="grid sm:grid-cols-2 gap-6 mb-10">
-            {contactInfo.map((item, index) => (
-              <div key={index} className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-[#C9A227]/10 border border-[#C9A227]/30 flex items-center justify-center flex-shrink-0">
-                  <item.icon className="h-5 w-5 text-[#C9A227]" />
+            {/* Contact Info */}
+            <div className="space-y-6 pt-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 border border-border flex items-center justify-center">
+                  <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-white/50 text-sm">{item.label}</p>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white hover:text-[#C9A227] transition-colors font-medium"
-                    >
-                      {item.value}
-                    </a>
-                  ) : (
-                    <p className="text-white font-medium">{item.value}</p>
-                  )}
+                  <div className="text-sm text-muted-foreground uppercase tracking-wider">Location</div>
+                  <div className="font-medium">{t("contact.location")}</div>
                 </div>
               </div>
-            ))}
+
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 border border-border flex items-center justify-center">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-sm text-muted-foreground uppercase tracking-wider">WhatsApp</div>
+                  <div className="font-medium">+212 657 193 326</div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 border border-border flex items-center justify-center">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-sm text-muted-foreground uppercase tracking-wider">
+                    {language === "fr" ? "Disponibilite" : "Availability"}
+                  </div>
+                  <div className="font-medium">{t("contact.available")}</div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={handleWhatsApp}
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-foreground text-background text-sm tracking-[0.15em] uppercase hover:gap-5 transition-all mt-4"
+            >
+              {t("contact.cta")}
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
           </div>
 
-          {/* Main CTA */}
-          <div className="text-center">
-            <Button
-              asChild
-              size="lg"
-              className="bg-[#C9A227] hover:bg-[#D4AF37] text-black font-semibold px-10 py-6 text-lg gold-glow-hover transition-all duration-300"
-            >
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="mr-2 h-6 w-6" />
-                {t("contact.cta")}
-              </a>
-            </Button>
+          {/* Right - Large CTA Box */}
+          <div className="bg-foreground text-background p-10 lg:p-16 flex flex-col justify-between min-h-[400px]">
+            <div>
+              <div className="text-sm tracking-[0.3em] uppercase text-background/60 mb-4">
+                {language === "fr" ? "Pret a voyager?" : "Ready to travel?"}
+              </div>
+              <h3 className="font-display text-3xl lg:text-4xl xl:text-5xl leading-tight">
+                {language === "fr" 
+                  ? "Reservez votre excursion de reve aujourd'hui" 
+                  : "Book your dream excursion today"}
+              </h3>
+            </div>
+
+            <div className="mt-8">
+              <button
+                onClick={handleWhatsApp}
+                className="group inline-flex items-center gap-3 px-8 py-4 bg-background text-foreground text-sm tracking-[0.15em] uppercase hover:gap-5 transition-all"
+              >
+                WhatsApp
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

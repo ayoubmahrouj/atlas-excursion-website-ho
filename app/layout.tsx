@@ -11,57 +11,41 @@ const playfair = Playfair_Display({
 
 const cormorant = Cormorant_Garamond({ 
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-cormorant',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'Atlas Excursion Tours | Luxury Transport & Excursions Marrakech',
-  description: 'Service VIP de transport et excursions de luxe à Marrakech. Chauffeur privé, désert d\'Agafay, Essaouira, vallée de l\'Ourika. VIP private driver and luxury tours in Marrakech, Morocco.',
+  title: 'Atlas Excursion | Luxury Transport & Tours Marrakech',
+  description: 'Service VIP de transport et excursions de luxe a Marrakech. Chauffeur prive, desert Agafay, Essaouira, vallee Ourika. Premium private driver and luxury tours in Marrakech.',
   keywords: [
     'excursions Marrakech',
-    'transport Marrakech', 
-    'chauffeur privé Marrakech',
-    'désert Agafay excursion',
-    'Marrakech excursions',
+    'transport VIP Marrakech', 
+    'chauffeur prive Marrakech',
+    'desert Agafay',
+    'luxury tours Morocco',
     'private driver Marrakech',
-    'Agafay desert tour',
-    'Marrakech transport service',
-    'VIP transport Morocco',
-    'luxury tours Marrakech',
     'Essaouira day trip',
     'Ourika valley tour',
-    'Ouzoud waterfalls excursion',
   ],
-  authors: [{ name: 'Atlas Excursion Tours' }],
-  creator: 'Atlas Excursion Tours',
-  publisher: 'Atlas Excursion Tours',
+  authors: [{ name: 'Atlas Excursion' }],
+  creator: 'Atlas Excursion',
   robots: 'index, follow',
-  alternates: {
-    canonical: 'https://atlasexcursiontours.com',
-  },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
     alternateLocale: 'en_US',
-    url: 'https://atlasexcursiontours.com',
-    siteName: 'Atlas Excursion Tours',
-    title: 'Atlas Excursion Tours | Luxury Transport & Excursions Marrakech',
-    description: 'Service VIP de transport et excursions de luxe à Marrakech. Chauffeur privé, excursions privées et transport premium.',
-    images: [
-      {
-        url: '/logo.jpeg',
-        width: 1200,
-        height: 630,
-        alt: 'Atlas Excursion Tours - Luxury Transport Marrakech',
-      },
-    ],
+    url: 'https://atlasexcursion.com',
+    siteName: 'Atlas Excursion',
+    title: 'Atlas Excursion | Luxury Transport Marrakech',
+    description: 'Service VIP de transport et excursions de luxe a Marrakech.',
+    images: [{ url: '/logo.jpeg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Atlas Excursion Tours | Luxury Transport Marrakech',
-    description: 'VIP service, private tours and premium transport in Marrakech, Morocco.',
+    title: 'Atlas Excursion | Luxury Transport Marrakech',
+    description: 'VIP service, private tours and premium transport in Marrakech.',
     images: ['/logo.jpeg'],
   },
   icons: {
@@ -71,10 +55,9 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#F5F3EE',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
 }
 
 export default function RootLayout({
@@ -84,10 +67,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`${playfair.variable} ${cormorant.variable}`}>
-      <head>
-        <link rel="preconnect" href="https://images.unsplash.com" />
-      </head>
-      <body className="font-sans antialiased bg-black text-white">
+      <body className="font-sans antialiased">
         {children}
         <Analytics />
       </body>

@@ -4,35 +4,35 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #0B0B0B;
-  --card-foreground: #ffffff;
-  --popover: #0B0B0B;
-  --popover-foreground: #ffffff;
-  --primary: #C9A227;
-  --primary-foreground: #000000;
-  --secondary: #1a1a1a;
-  --secondary-foreground: #ffffff;
-  --muted: #1a1a1a;
-  --muted-foreground: #a0a0a0;
+  --background: #F5F3EE;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+  --primary: #1A1A1A;
+  --primary-foreground: #F5F3EE;
+  --secondary: #E8E4DC;
+  --secondary-foreground: #1A1A1A;
+  --muted: #E8E4DC;
+  --muted-foreground: #6B6B6B;
   --accent: #C9A227;
-  --accent-foreground: #000000;
-  --destructive: #7f1d1d;
-  --destructive-foreground: #fecaca;
-  --border: #2a2a2a;
-  --input: #1a1a1a;
-  --ring: #C9A227;
-  --radius: 0.5rem;
+  --accent-foreground: #1A1A1A;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #D4D0C8;
+  --input: #FFFFFF;
+  --ring: #1A1A1A;
+  --radius: 0rem;
   --gold: #C9A227;
   --gold-light: #D4AF37;
   --gold-dark: #B8860B;
-  --beige: #F5F5DC;
 }
 
 @theme inline {
-  --font-sans: 'Playfair Display', 'Geist', serif;
+  --font-sans: 'Cormorant Garamond', 'Georgia', serif;
   --font-mono: 'Geist Mono', monospace;
+  --font-display: 'Playfair Display', 'Georgia', serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -52,14 +52,13 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius));
+  --radius-md: calc(var(--radius));
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius));
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-gold-dark: var(--gold-dark);
-  --color-beige: var(--beige);
 }
 
 @layer base {
@@ -71,38 +70,16 @@
   }
 }
 
-/* Gold glow effect */
-.gold-glow {
-  box-shadow: 0 0 20px rgba(201, 162, 39, 0.3), 0 0 40px rgba(201, 162, 39, 0.1);
-}
-
-.gold-glow-hover:hover {
-  box-shadow: 0 0 30px rgba(201, 162, 39, 0.4), 0 0 60px rgba(201, 162, 39, 0.2);
-}
-
-.gold-text-glow {
-  text-shadow: 0 0 10px rgba(201, 162, 39, 0.5);
-}
-
-/* Glass effect */
-.glass {
-  background: rgba(11, 11, 11, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-/* Gold gradient border */
-.gold-border {
-  border: 1px solid transparent;
-  background: linear-gradient(#0B0B0B, #0B0B0B) padding-box,
-              linear-gradient(135deg, #C9A227, #D4AF37, #B8860B) border-box;
+/* Typography */
+.font-display {
+  font-family: var(--font-display);
 }
 
 /* Smooth animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(40px);
   }
   to {
     opacity: 1;
@@ -115,10 +92,32 @@
   to { opacity: 1; }
 }
 
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.9);
   }
   to {
     opacity: 1;
@@ -126,29 +125,42 @@
   }
 }
 
-@keyframes goldPulse {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(201, 162, 39, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(201, 162, 39, 0.5);
-  }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-fade-in {
-  animation: fadeIn 1s ease-out forwards;
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-scale-in {
-  animation: scaleIn 0.8s ease-out forwards;
+  animation: scaleIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-gold-pulse {
-  animation: goldPulse 2s ease-in-out infinite;
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }
 
 /* Delay utilities */
@@ -157,27 +169,74 @@
 .delay-300 { animation-delay: 0.3s; }
 .delay-400 { animation-delay: 0.4s; }
 .delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0B0B;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C9A227;
-  border-radius: 4px;
+  background: var(--foreground);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4AF37;
+  background: var(--muted-foreground);
 }
 
 /* Selection styling */
 ::selection {
-  background: rgba(201, 162, 39, 0.3);
-  color: #ffffff;
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* Hover line animation */
+.hover-line {
+  position: relative;
+}
+
+.hover-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-line:hover::after {
+  width: 100%;
+}
+
+/* Image reveal */
+.img-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.img-reveal.revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Split text */
+.split-line {
+  overflow: hidden;
+}
+
+.split-line > span {
+  display: inline-block;
+  transform: translateY(100%);
+  animation: splitReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes splitReveal {
+  to { transform: translateY(0); }
 }

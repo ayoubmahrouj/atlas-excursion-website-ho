@@ -14,19 +14,17 @@ import { WhatsAppButton } from "@/components/whatsapp-button"
 export default function Home() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-black">
+      <main className="min-h-screen">
         <Header />
-        <main>
-          <Hero />
-          <Excursions />
-          <Transport />
-          <Pricing />
-          <Reviews />
-          <Contact />
-        </main>
+        <Hero />
+        <Excursions />
+        <Transport />
+        <Pricing />
+        <Reviews />
+        <Contact />
         <Footer />
         <WhatsAppButton />
-      </div>
+      </main>
     </LanguageProvider>
   )
 }

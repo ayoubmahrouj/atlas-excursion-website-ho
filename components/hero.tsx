@@ -1,93 +1,95 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { Button } from "@/components/ui/button"
-import { MessageCircle, Compass } from "lucide-react"
-
-const WHATSAPP_NUMBER = "212657193326"
 
 export function Hero() {
-  const { language, t } = useLanguage()
-
-  const whatsappMessage = language === "fr"
-    ? "Bonjour, je souhaite faire une réservation avec Atlas Excursion Tours."
-    : "Hello, I would like to make a booking with Atlas Excursion Tours."
-
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
+  const { t, language } = useLanguage()
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <Image
-          src="/hero-bg.jpg"
-          alt="Luxury travel in Morocco"
-          fill
-          className="object-cover"
-          priority
-        />
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black" />
-        {/* Gold gradient accent */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#C9A227]/15 via-transparent to-transparent" />
+    <section className="relative min-h-screen flex flex-col">
+      {/* Main Hero Content */}
+      <div className="flex-1 flex items-center pt-24 lg:pt-0">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            {/* Left Content */}
+            <div className="order-2 lg:order-1 space-y-8">
+              <div className="overflow-hidden">
+                <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-normal leading-[0.95] tracking-[-0.02em] animate-fade-in-up">
+                  <span className="block text-balance">
+                    {language === "fr" ? "Transport &" : "Luxury Transport"}
+                  </span>
+                  <span className="block italic text-balance">
+                    {language === "fr" ? "Excursions de Luxe" : "& Excursions"}
+                  </span>
+                </h1>
+              </div>
+              
+              <p className="text-lg lg:text-xl text-muted-foreground max-w-lg leading-relaxed animate-fade-in-up delay-200 opacity-0">
+                {t("hero.subtitle")}
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up delay-400 opacity-0">
+                <Link
+                  href="#excursions"
+                  className="group inline-flex items-center gap-3 px-8 py-4 bg-foreground text-background text-sm tracking-[0.15em] uppercase hover:gap-5 transition-all"
+                >
+                  {t("hero.cta1")}
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href="#contact"
+                  className="inline-flex items-center justify-center px-8 py-4 border border-foreground text-foreground text-sm tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors"
+                >
+                  {t("hero.cta2")}
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Image */}
+            <div className="order-1 lg:order-2 relative">
+              <div className="relative aspect-[4/5] lg:aspect-[3/4] overflow-hidden animate-scale-in delay-200 opacity-0">
+                <Image
+                  src="/hero-bg.jpg"
+                  alt="Luxury travel in Morocco"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              {/* Floating Stats */}
+              <div className="absolute -bottom-6 -left-6 lg:-left-12 bg-card p-6 lg:p-8 shadow-2xl animate-fade-in-up delay-500 opacity-0">
+                <div className="text-4xl lg:text-5xl font-display font-medium">500+</div>
+                <div className="text-sm tracking-[0.15em] uppercase text-muted-foreground mt-1">
+                  {language === "fr" ? "Clients Satisfaits" : "Happy Clients"}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Logo */}
-        <div className="animate-scale-in mb-8">
-          <Image
-            src="/logo.jpeg"
-            alt="Atlas Excursion Tours"
-            width={300}
-            height={150}
-            className="mx-auto h-32 sm:h-40 md:h-48 w-auto animate-gold-pulse rounded-lg"
-            priority
-          />
-        </div>
-
-        {/* Title */}
-        <h1 className="animate-fade-in-up text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight text-balance gold-text-glow">
-          {t("hero.title")}
-        </h1>
-
-        {/* Subtitle */}
-        <p className="animate-fade-in-up delay-200 text-lg sm:text-xl text-white/80 mb-10 max-w-2xl mx-auto text-pretty">
-          {t("hero.subtitle")}
-        </p>
-
-        {/* Buttons */}
-        <div className="animate-fade-in-up delay-300 flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Button
-            asChild
-            size="lg"
-            className="bg-[#C9A227] hover:bg-[#D4AF37] text-black font-semibold px-8 py-6 text-lg gold-glow-hover transition-all duration-300 group"
-          >
-            <a href="#excursions">
-              <Compass className="mr-2 h-5 w-5 group-hover:rotate-45 transition-transform" />
-              {t("hero.cta1")}
-            </a>
-          </Button>
-          
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="border-[#C9A227] text-[#C9A227] hover:bg-[#C9A227]/10 px-8 py-6 text-lg transition-all duration-300 group"
-          >
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-              {t("hero.cta2")}
-            </a>
-          </Button>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="animate-fade-in delay-500 absolute bottom-8 left-1/2 -translate-x-1/2">
-          <div className="w-6 h-10 border-2 border-[#C9A227]/50 rounded-full flex justify-center">
-            <div className="w-1.5 h-3 bg-[#C9A227] rounded-full mt-2 animate-bounce" />
-          </div>
+      {/* Marquee */}
+      <div className="border-y border-border py-4 overflow-hidden mt-12 lg:mt-0">
+        <div className="flex animate-marquee whitespace-nowrap">
+          {[...Array(2)].map((_, i) => (
+            <div key={i} className="flex items-center gap-8 mx-4">
+              <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">Agafay Desert</span>
+              <span className="w-2 h-2 bg-accent rounded-full" />
+              <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">Essaouira</span>
+              <span className="w-2 h-2 bg-accent rounded-full" />
+              <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">Ourika Valley</span>
+              <span className="w-2 h-2 bg-accent rounded-full" />
+              <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">Ouzoud Falls</span>
+              <span className="w-2 h-2 bg-accent rounded-full" />
+              <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">Atlas Mountains</span>
+              <span className="w-2 h-2 bg-accent rounded-full" />
+              <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">Ouarzazate</span>
+              <span className="w-2 h-2 bg-accent rounded-full" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

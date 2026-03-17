@@ -1,98 +1,90 @@
 "use client"
 
-import { useLanguage } from "@/lib/language-context"
 import { Star, Quote } from "lucide-react"
+import { useLanguage } from "@/lib/language-context"
 
 const reviews = [
   {
-    name: "Sophie Martin",
+    name: "Sophie L.",
     location: "Paris, France",
     rating: 5,
     text: {
-      fr: "Une expérience exceptionnelle ! Le chauffeur était très professionnel et le véhicule impeccable. Je recommande vivement Atlas Excursion Tours.",
-      en: "An exceptional experience! The driver was very professional and the vehicle immaculate. I highly recommend Atlas Excursion Tours.",
+      fr: "Service exceptionnel! Notre chauffeur etait ponctuel, professionnel et tres agreable. L'excursion a Essaouira etait parfaite.",
+      en: "Exceptional service! Our driver was punctual, professional and very pleasant. The trip to Essaouira was perfect.",
     },
   },
   {
-    name: "James Wilson",
+    name: "James & Emma T.",
     location: "London, UK",
     rating: 5,
     text: {
-      fr: "Service VIP parfait pour notre voyage à Marrakech. L'excursion au désert d'Agafay était magique. Merci pour ce moment inoubliable !",
-      en: "Perfect VIP service for our trip to Marrakech. The Agafay desert excursion was magical. Thank you for this unforgettable moment!",
+      fr: "Nous avons reserve le desert d'Agafay au coucher du soleil. Une experience magique avec un service impeccable. Hautement recommande!",
+      en: "We booked the Agafay desert at sunset. A magical experience with impeccable service. Highly recommended!",
     },
   },
   {
-    name: "Maria Garcia",
-    location: "Madrid, Spain",
+    name: "Marco R.",
+    location: "Milan, Italy",
     rating: 5,
     text: {
-      fr: "Transfert aéroport impeccable et excursion à Essaouira merveilleuse. L'équipe est très attentive et professionnelle.",
-      en: "Impeccable airport transfer and wonderful Essaouira excursion. The team is very attentive and professional.",
+      fr: "Transport VIP de l'aeroport a l'hotel, puis excursion privee aux cascades d'Ouzoud. Tout etait parfait du debut a la fin.",
+      en: "VIP transport from airport to hotel, then private tour to Ouzoud waterfalls. Everything was perfect from start to finish.",
     },
   },
   {
-    name: "Hans Mueller",
+    name: "Anna K.",
     location: "Berlin, Germany",
     rating: 5,
     text: {
-      fr: "Service de première classe ! Les véhicules sont luxueux et les chauffeurs connaissent parfaitement la région. Excellent rapport qualité-prix.",
-      en: "First class service! The vehicles are luxurious and the drivers know the region perfectly. Excellent value for money.",
+      fr: "Le meilleur service de transport a Marrakech! Vehicule luxueux, chauffeur professionnel. Je recommande sans hesitation.",
+      en: "The best transport service in Marrakech! Luxurious vehicle, professional driver. I recommend without hesitation.",
     },
   },
 ]
 
 export function Reviews() {
-  const { language, t } = useLanguage()
+  const { t, language } = useLanguage()
 
   return (
-    <section id="reviews" className="py-24 bg-[#0B0B0B] relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-[#C9A227]/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-64 h-64 bg-[#C9A227]/5 rounded-full blur-3xl" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="reviews" className="py-24 lg:py-32 bg-secondary">
+      <div className="container mx-auto px-6 lg:px-12">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 gold-text-glow">
-            {t("reviews.title")}
-          </h2>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16 lg:mb-24">
+          <div>
+            <span className="text-sm tracking-[0.3em] uppercase text-muted-foreground">
+              {language === "fr" ? "Temoignages" : "Testimonials"}
+            </span>
+            <h2 className="font-display text-4xl lg:text-5xl xl:text-6xl mt-4 tracking-[-0.02em]">
+              {t("reviews.title")}
+            </h2>
+          </div>
+          <p className="text-muted-foreground max-w-md text-lg">
             {t("reviews.subtitle")}
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent mx-auto mt-6" />
         </div>
 
         {/* Reviews Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {reviews.map((review, index) => (
             <div
               key={index}
-              className="gold-border rounded-xl p-8 bg-black/50 gold-glow-hover transition-all duration-500"
+              className="bg-card p-8 lg:p-10 border border-border hover:border-foreground transition-colors"
             >
-              {/* Quote Icon */}
-              <Quote className="h-10 w-10 text-[#C9A227]/30 mb-4" />
-
-              {/* Stars */}
-              <div className="flex gap-1 mb-4">
-                {[...Array(review.rating)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-[#C9A227] text-[#C9A227]" />
-                ))}
-              </div>
-
-              {/* Review Text */}
-              <p className="text-white/80 text-lg mb-6 leading-relaxed">
-                {review.text[language]}
+              <Quote className="w-10 h-10 text-accent mb-6" />
+              
+              <p className="text-lg leading-relaxed mb-8">
+                {language === "fr" ? review.text.fr : review.text.en}
               </p>
 
-              {/* Author */}
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#C9A227] to-[#B8860B] flex items-center justify-center text-black font-bold text-lg">
-                  {review.name.charAt(0)}
-                </div>
+              <div className="flex items-center justify-between pt-6 border-t border-border">
                 <div>
-                  <p className="text-white font-semibold">{review.name}</p>
-                  <p className="text-white/50 text-sm">{review.location}</p>
+                  <div className="font-medium">{review.name}</div>
+                  <div className="text-sm text-muted-foreground">{review.location}</div>
+                </div>
+                <div className="flex gap-1">
+                  {[...Array(review.rating)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-accent text-accent" />
+                  ))}
                 </div>
               </div>
             </div>
