@@ -13,7 +13,7 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
+      setIsScrolled(window.scrollY > 20)
     }
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
@@ -31,57 +31,59 @@ export function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled 
-          ? "bg-background/95 backdrop-blur-sm border-b border-border" 
+          ? "bg-background/95 backdrop-blur-md shadow-sm" 
           : "bg-transparent"
       }`}
     >
-      <nav className="container mx-auto px-6 lg:px-12">
-        <div className="flex items-center justify-between h-20 lg:h-24">
+      <div className="container mx-auto px-6 lg:px-16">
+        <nav className="flex items-center justify-between h-20 lg:h-24">
           {/* Logo */}
-          <Link href="/" className="relative z-10">
+          <Link href="/" className="relative z-10 flex-shrink-0">
             <Image
               src="/logo.jpeg"
-              alt="Atlas Excursion"
-              width={120}
-              height={60}
-              className="h-12 lg:h-14 w-auto"
+              alt="Atlas Excursion Tours"
+              width={140}
+              height={70}
+              className="h-14 lg:h-16 w-auto"
+              priority
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-12">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm tracking-[0.2em] uppercase hover-line text-foreground/80 hover:text-foreground transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
+          {/* Desktop Navigation - Center */}
+          <div className="hidden lg:flex items-center justify-center flex-1 px-12">
+            <div className="flex items-center gap-10">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm font-medium tracking-wide text-foreground/70 hover:text-foreground transition-colors animated-underline"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Right side */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4">
             {/* Language Switcher */}
-            <div className="hidden md:flex items-center gap-1 text-sm tracking-wider">
+            <div className="hidden md:flex items-center border border-border">
               <button
                 onClick={() => setLanguage("fr")}
-                className={`px-2 py-1 transition-colors ${
+                className={`px-3 py-2 text-xs font-medium tracking-wider transition-all ${
                   language === "fr" 
-                    ? "text-foreground font-medium" 
-                    : "text-foreground/50 hover:text-foreground"
+                    ? "bg-foreground text-background" 
+                    : "text-foreground/60 hover:text-foreground"
                 }`}
               >
                 FR
               </button>
-              <span className="text-foreground/30">/</span>
               <button
                 onClick={() => setLanguage("en")}
-                className={`px-2 py-1 transition-colors ${
+                className={`px-3 py-2 text-xs font-medium tracking-wider transition-all ${
                   language === "en" 
-                    ? "text-foreground font-medium" 
-                    : "text-foreground/50 hover:text-foreground"
+                    ? "bg-foreground text-background" 
+                    : "text-foreground/60 hover:text-foreground"
                 }`}
               >
                 EN
@@ -91,7 +93,7 @@ export function Header() {
             {/* Book Button */}
             <Link
               href="#contact"
-              className="hidden md:inline-flex px-6 py-3 bg-foreground text-background text-sm tracking-[0.15em] uppercase hover:bg-foreground/90 transition-colors"
+              className="hidden md:flex items-center gap-2 px-6 py-3 bg-foreground text-background text-sm font-medium tracking-wide hover:bg-accent transition-colors"
             >
               {t("nav.book")}
             </Link>
@@ -99,28 +101,41 @@ export function Header() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-foreground"
+              className="lg:hidden w-12 h-12 flex items-center justify-center"
               aria-label="Toggle menu"
             >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
             </button>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden fixed inset-0 bg-background z-40 transition-transform duration-500 ${
-          isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        className={`lg:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
+          isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
       >
-        <div className="flex flex-col items-center justify-center h-full gap-8">
+        <div className="flex flex-col items-center justify-center h-full gap-8 px-6">
+          {/* Mobile Logo */}
+          <Image
+            src="/logo.jpeg"
+            alt="Atlas Excursion Tours"
+            width={180}
+            height={90}
+            className="h-20 w-auto mb-8"
+          />
+
           {navItems.map((item, index) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="text-2xl tracking-[0.2em] uppercase text-foreground"
+              className="font-display text-3xl text-foreground hover:text-accent transition-colors"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               {item.label}
@@ -128,20 +143,19 @@ export function Header() {
           ))}
           
           {/* Mobile Language Switcher */}
-          <div className="flex items-center gap-4 mt-8">
+          <div className="flex items-center gap-6 mt-8 border border-border">
             <button
               onClick={() => setLanguage("fr")}
-              className={`text-lg tracking-wider ${
-                language === "fr" ? "text-foreground font-medium" : "text-foreground/50"
+              className={`px-4 py-2 text-sm font-medium tracking-wider transition-all ${
+                language === "fr" ? "bg-foreground text-background" : "text-foreground/60"
               }`}
             >
               FR
             </button>
-            <span className="text-foreground/30">|</span>
             <button
               onClick={() => setLanguage("en")}
-              className={`text-lg tracking-wider ${
-                language === "en" ? "text-foreground font-medium" : "text-foreground/50"
+              className={`px-4 py-2 text-sm font-medium tracking-wider transition-all ${
+                language === "en" ? "bg-foreground text-background" : "text-foreground/60"
               }`}
             >
               EN
@@ -151,7 +165,7 @@ export function Header() {
           <Link
             href="#contact"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="mt-4 px-8 py-4 bg-foreground text-background text-sm tracking-[0.15em] uppercase"
+            className="mt-4 px-10 py-4 bg-foreground text-background text-sm font-medium tracking-wide hover:bg-accent transition-colors"
           >
             {t("nav.book")}
           </Link>
