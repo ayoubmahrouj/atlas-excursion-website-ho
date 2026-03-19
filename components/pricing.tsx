@@ -1,16 +1,16 @@
 "use client"
 
-import { MessageCircle, Plane, Car, Sparkles } from "lucide-react"
+import { MessageCircle, Plane, Car, Sparkles, Users } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 const WHATSAPP_NUMBER = "212657193326"
 
 export function Pricing() {
-  const { t, language } = useLanguage()
+  const { language } = useLanguage()
 
   const handleWhatsApp = (service: string) => {
     const message = language === "fr" 
-      ? `Bonjour, je souhaite reserver ${service} avec Atlas Excursion Tours.`
+      ? `Bonjour, je souhaite réserver ${service} avec Atlas Excursion Tours.`
       : `Hello, I would like to book ${service} with Atlas Excursion Tours.`
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
     window.open(url, "_blank")
@@ -19,37 +19,46 @@ export function Pricing() {
   const services = [
     {
       icon: Plane,
-      title: language === "fr" ? "Transferts Aeroport" : "Airport Transfers",
-      subtitle: language === "fr" ? "Ville" : "City",
+      title: language === "fr" ? "Transferts Aéroport ⇆ Ville" : "Airport ⇆ City Transfers",
       desc: language === "fr" 
-        ? "Service de navette confortable depuis/vers l'aeroport de Marrakech Menara"
+        ? "Service de navette confortable depuis/vers l'aéroport de Marrakech Menara"
         : "Comfortable shuttle service to/from Marrakech Menara Airport",
-      price: "250 MAD",
+      prices: [
+        { persons: "1-4", price: "25" },
+        { persons: "5-7", price: "35" },
+        { persons: "8-16", price: "50" },
+      ],
       features: language === "fr"
-        ? ["Accueil personnalise", "Aide bagages", "Vehicule climatise", "Service ponctuel"]
-        : ["Personal welcome", "Luggage assistance", "Air-conditioned", "Punctual service"],
+        ? ["Accueil personnalisé", "Aide bagages", "Véhicule climatisé", "Service 24/7"]
+        : ["Personal welcome", "Luggage assistance", "Air-conditioned", "24/7 service"],
     },
     {
       icon: Car,
-      title: language === "fr" ? "Excursions Privees" : "Private Tours",
-      subtitle: language === "fr" ? "Journee Complete" : "Full Day",
+      title: language === "fr" ? "Excursions Journée Complète" : "Full Day Excursions",
       desc: language === "fr"
-        ? "Excursions privees avec chauffeur professionnel et vehicule premium"
+        ? "Excursions privées avec chauffeur professionnel et véhicule premium"
         : "Private excursions with professional driver and premium vehicle",
-      price: "800 MAD",
+      prices: [
+        { persons: "1-4", price: "80" },
+        { persons: "5-7", price: "100" },
+        { persons: "8-16", price: "150" },
+      ],
       popular: true,
       features: language === "fr"
-        ? ["Chauffeur prive", "Vehicule Mercedes", "Itineraire flexible", "Eau offerte"]
+        ? ["Chauffeur privé", "Véhicule Mercedes", "Itinéraire flexible", "Eau offerte"]
         : ["Private driver", "Mercedes vehicle", "Flexible itinerary", "Free water"],
     },
     {
       icon: Sparkles,
-      title: language === "fr" ? "Sur Mesure" : "Custom",
-      subtitle: language === "fr" ? "Multi-jours" : "Multi-day",
+      title: language === "fr" ? "Circuit Sur Mesure" : "Custom Tours",
       desc: language === "fr"
-        ? "Circuit personnalise selon vos envies et votre planning"
-        : "Customized itinerary according to your wishes and schedule",
-      price: language === "fr" ? "Sur Devis" : "On Quote",
+        ? "Circuit personnalisé multi-jours selon vos envies"
+        : "Multi-day customized itinerary according to your wishes",
+      prices: [
+        { persons: "1-4", price: language === "fr" ? "Devis" : "Quote" },
+        { persons: "5-7", price: language === "fr" ? "Devis" : "Quote" },
+        { persons: "8-16", price: language === "fr" ? "Devis" : "Quote" },
+      ],
       features: language === "fr"
         ? ["Circuit sur mesure", "Multi-destinations", "Services VIP", "Conciergerie 24/7"]
         : ["Custom itinerary", "Multi-destinations", "VIP services", "24/7 concierge"],
@@ -57,22 +66,22 @@ export function Pricing() {
   ]
 
   return (
-    <section id="pricing" className="py-16 md:py-24 bg-secondary/50">
+    <section id="tarifs" className="py-16 md:py-24 bg-secondary/30">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="font-display text-3xl md:text-4xl font-medium text-foreground mb-4">
-            {language === "fr" ? "Nos Tarifs Detailles" : "Our Detailed Pricing"}
+            {language === "fr" ? "Nos Tarifs Détaillés" : "Our Detailed Pricing"}
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
             {language === "fr" 
-              ? "Des offres transparentes adaptees a tous les budgets"
-              : "Transparent offers adapted to all budgets"}
+              ? "Des offres transparentes adaptées à la taille de votre groupe"
+              : "Transparent offers adapted to your group size"}
           </p>
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {services.map((service, index) => (
             <div
               key={index}
@@ -87,27 +96,40 @@ export function Pricing() {
               )}
 
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
                   <service.icon className="w-6 h-6 text-primary" />
                 </div>
-                <div>
-                  <h3 className="font-medium text-foreground">{service.title}</h3>
-                  <p className="text-sm text-muted-foreground">{service.subtitle}</p>
-                </div>
+                <h3 className="font-medium text-foreground text-lg">{service.title}</h3>
               </div>
 
-              <p className="text-muted-foreground text-sm mb-4">
+              <p className="text-muted-foreground text-sm mb-6">
                 {service.desc}
               </p>
 
-              <div className="mb-6">
-                <span className="text-3xl font-bold text-primary">{service.price}</span>
+              {/* Price Table */}
+              <div className="bg-secondary/50 rounded-xl p-4 mb-6">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+                  <Users className="w-4 h-4" />
+                  <span>{language === "fr" ? "Prix par groupe" : "Price per group"}</span>
+                </div>
+                <div className="space-y-2">
+                  {service.prices.map((item, idx) => (
+                    <div key={idx} className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">{item.persons} {language === "fr" ? "pers." : "pers."}</span>
+                      <span className="font-semibold text-primary">
+                        {typeof item.price === "string" && isNaN(Number(item.price)) 
+                          ? item.price 
+                          : `${item.price} €`}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <ul className="space-y-3 mb-6">
+              <ul className="space-y-2 mb-6">
                 {service.features.map((feature, idx) => (
                   <li key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <div className="w-1.5 h-1.5 bg-primary rounded-full" />
+                    <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
                     {feature}
                   </li>
                 ))}
@@ -122,7 +144,7 @@ export function Pricing() {
                 }`}
               >
                 <MessageCircle className="w-5 h-5" />
-                {language === "fr" ? "Reserver" : "Book Now"}
+                {language === "fr" ? "Réserver" : "Book Now"}
               </button>
             </div>
           ))}
