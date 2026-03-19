@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { ArrowUpRight, Clock } from "lucide-react"
+import { MessageCircle, Clock, MapPin } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 const WHATSAPP_NUMBER = "212657193326"
@@ -9,39 +9,39 @@ const WHATSAPP_NUMBER = "212657193326"
 const excursions = [
   {
     id: "agafay",
-    image: "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=800&q=80",
+    image: "/excursions/agafay.jpg",
     duration: "6h",
-    price: 85,
+    price: "650 MAD",
   },
   {
     id: "ourika",
-    image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80",
+    image: "/excursions/ourika.jpg",
     duration: "5h",
-    price: 65,
+    price: "500 MAD",
   },
   {
     id: "ouzoud",
-    image: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800&q=80",
+    image: "/excursions/ouzoud.jpg",
     duration: "8h",
-    price: 95,
+    price: "750 MAD",
   },
   {
     id: "essaouira",
-    image: "https://images.unsplash.com/photo-1569383746724-6f1b882b8f46?w=800&q=80",
+    image: "/excursions/essaouira.jpg",
     duration: "10h",
-    price: 120,
+    price: "1000 MAD",
   },
   {
     id: "atlas",
-    image: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=800&q=80",
+    image: "/excursions/atlas.jpg",
     duration: "7h",
-    price: 75,
+    price: "600 MAD",
   },
   {
     id: "ouarzazate",
-    image: "https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=800&q=80",
+    image: "/excursions/ouarzazate.jpg",
     duration: "12h",
-    price: 150,
+    price: "1200 MAD",
   },
 ]
 
@@ -55,67 +55,70 @@ export function Excursions() {
   }
 
   return (
-    <section id="excursions" className="py-24 lg:py-32 bg-background">
-      <div className="container mx-auto px-6 lg:px-16">
+    <section id="excursions" className="py-16 md:py-24 bg-background">
+      <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 lg:mb-24">
-          <div className="gold-line mb-6" />
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground">
-            {language === "fr" ? "Nos Destinations" : "Our Destinations"}
-          </span>
-          <h2 className="font-display text-4xl lg:text-6xl xl:text-7xl mt-4 tracking-tight">
-            {t("excursions.title")}
+        <div className="text-center mb-12">
+          <h2 className="font-display text-3xl md:text-4xl font-medium text-foreground mb-4">
+            {language === "fr" ? "Excursions Populaires" : "Popular Excursions"}
           </h2>
-          <p className="text-muted-foreground max-w-xl text-lg leading-relaxed mt-6">
-            {t("excursions.subtitle")}
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            {language === "fr" 
+              ? "Decouvrez les merveilles du Maroc avec nos excursions privees"
+              : "Discover the wonders of Morocco with our private excursions"}
           </p>
         </div>
 
-        {/* Excursions Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {excursions.map((excursion, index) => (
+        {/* Excursions List */}
+        <div className="space-y-8">
+          {excursions.map((excursion) => (
             <article
               key={excursion.id}
-              className="group cursor-pointer hover-lift"
-              onClick={() => handleWhatsApp(excursion.id)}
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="bg-card rounded-2xl overflow-hidden border border-border card-hover"
             >
               {/* Image */}
-              <div className="relative aspect-[4/5] overflow-hidden mb-6 parallax-container">
+              <div className="relative h-48 md:h-64">
                 <Image
                   src={excursion.image}
                   alt={t(`excursion.${excursion.id}.name`)}
                   fill
                   className="object-cover"
                 />
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                {/* Price Badge */}
-                <div className="absolute top-4 right-4 bg-background px-4 py-2 shadow-lg">
-                  <span className="text-lg font-medium">{excursion.price}<span className="text-sm text-muted-foreground ml-0.5">&#8364;</span></span>
-                </div>
-                
-                {/* Hover Arrow */}
-                <div className="absolute bottom-4 right-4 w-14 h-14 bg-background flex items-center justify-center translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                  <ArrowUpRight className="w-6 h-6" />
-                </div>
-
-                {/* Duration Badge */}
-                <div className="absolute bottom-4 left-4 flex items-center gap-2 bg-background/90 backdrop-blur-sm px-3 py-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                  <Clock className="w-4 h-4 text-accent" />
-                  <span className="text-sm font-medium">{excursion.duration}</span>
+                <div className="absolute top-4 left-4 flex items-center gap-2">
+                  <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium">
+                    {excursion.price}
+                  </span>
                 </div>
               </div>
 
               {/* Content */}
-              <div className="space-y-3">
-                <h3 className="font-display text-2xl lg:text-3xl group-hover:text-accent transition-colors">
+              <div className="p-6">
+                <div className="flex items-center gap-4 mb-3 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-4 h-4" />
+                    {excursion.duration}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <MapPin className="w-4 h-4" />
+                    Marrakech
+                  </span>
+                </div>
+
+                <h3 className="font-display text-xl md:text-2xl font-medium text-foreground mb-3">
                   {t(`excursion.${excursion.id}.name`)}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed line-clamp-2">
+                
+                <p className="text-muted-foreground text-sm md:text-base mb-6 leading-relaxed">
                   {t(`excursion.${excursion.id}.desc`)}
                 </p>
+
+                <button
+                  onClick={() => handleWhatsApp(excursion.id)}
+                  className="w-full py-3 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
+                </button>
               </div>
             </article>
           ))}

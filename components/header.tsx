@@ -21,7 +21,6 @@ export function Header() {
 
   const navItems = [
     { href: "#excursions", label: t("nav.excursions") },
-    { href: "#transport", label: t("nav.transport") },
     { href: "#pricing", label: t("nav.pricing") },
     { href: "#reviews", label: t("nav.reviews") },
     { href: "#contact", label: t("nav.contact") },
@@ -29,85 +28,75 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? "bg-background/95 backdrop-blur-md shadow-sm" 
-          : "bg-transparent"
+          ? "bg-background/95 backdrop-blur-md border-b border-border" 
+          : "bg-background"
       }`}
     >
-      <div className="container mx-auto px-6 lg:px-16">
-        <nav className="flex items-center justify-between h-20 lg:h-24">
+      <div className="container mx-auto px-4">
+        <nav className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="relative z-10 flex-shrink-0">
+          <Link href="/" className="flex-shrink-0">
             <Image
               src="/logo.jpeg"
               alt="Atlas Excursion Tours"
-              width={140}
-              height={70}
-              className="h-14 lg:h-16 w-auto"
+              width={120}
+              height={60}
+              className="h-12 md:h-14 w-auto"
               priority
             />
           </Link>
 
-          {/* Desktop Navigation - Center */}
-          <div className="hidden lg:flex items-center justify-center flex-1 px-12">
-            <div className="flex items-center gap-10">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-sm font-medium tracking-wide text-foreground/70 hover:text-foreground transition-colors animated-underline"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-8">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
 
           {/* Right side */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             {/* Language Switcher */}
-            <div className="hidden md:flex items-center border border-border">
+            <div className="hidden md:flex items-center bg-secondary rounded-full p-1">
               <button
                 onClick={() => setLanguage("fr")}
-                className={`px-3 py-2 text-xs font-medium tracking-wider transition-all ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
                   language === "fr" 
-                    ? "bg-foreground text-background" 
-                    : "text-foreground/60 hover:text-foreground"
+                    ? "bg-primary text-primary-foreground" 
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 FR
               </button>
               <button
                 onClick={() => setLanguage("en")}
-                className={`px-3 py-2 text-xs font-medium tracking-wider transition-all ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
                   language === "en" 
-                    ? "bg-foreground text-background" 
-                    : "text-foreground/60 hover:text-foreground"
+                    ? "bg-primary text-primary-foreground" 
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 EN
               </button>
             </div>
 
-            {/* Book Button */}
-            <Link
-              href="#contact"
-              className="hidden md:flex items-center gap-2 px-6 py-3 bg-foreground text-background text-sm font-medium tracking-wide hover:bg-accent transition-colors"
-            >
-              {t("nav.book")}
-            </Link>
-
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden w-12 h-12 flex items-center justify-center"
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-secondary"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               ) : (
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5" />
               )}
             </button>
           </div>
@@ -115,62 +104,42 @@ export function Header() {
       </div>
 
       {/* Mobile Menu */}
-      <div
-        className={`lg:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
-          isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        }`}
-      >
-        <div className="flex flex-col items-center justify-center h-full gap-8 px-6">
-          {/* Mobile Logo */}
-          <Image
-            src="/logo.jpeg"
-            alt="Atlas Excursion Tours"
-            width={180}
-            height={90}
-            className="h-20 w-auto mb-8"
-          />
-
-          {navItems.map((item, index) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="font-display text-3xl text-foreground hover:text-accent transition-colors"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              {item.label}
-            </Link>
-          ))}
-          
-          {/* Mobile Language Switcher */}
-          <div className="flex items-center gap-6 mt-8 border border-border">
-            <button
-              onClick={() => setLanguage("fr")}
-              className={`px-4 py-2 text-sm font-medium tracking-wider transition-all ${
-                language === "fr" ? "bg-foreground text-background" : "text-foreground/60"
-              }`}
-            >
-              FR
-            </button>
-            <button
-              onClick={() => setLanguage("en")}
-              className={`px-4 py-2 text-sm font-medium tracking-wider transition-all ${
-                language === "en" ? "bg-foreground text-background" : "text-foreground/60"
-              }`}
-            >
-              EN
-            </button>
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-background border-t border-border">
+          <div className="container mx-auto px-4 py-4 space-y-4">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block py-2 text-foreground hover:text-primary transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+            
+            {/* Mobile Language Switcher */}
+            <div className="flex items-center gap-2 pt-4 border-t border-border">
+              <button
+                onClick={() => setLanguage("fr")}
+                className={`px-4 py-2 text-sm font-medium rounded-full transition-all ${
+                  language === "fr" ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground"
+                }`}
+              >
+                Francais
+              </button>
+              <button
+                onClick={() => setLanguage("en")}
+                className={`px-4 py-2 text-sm font-medium rounded-full transition-all ${
+                  language === "en" ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground"
+                }`}
+              >
+                English
+              </button>
+            </div>
           </div>
-
-          <Link
-            href="#contact"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="mt-4 px-10 py-4 bg-foreground text-background text-sm font-medium tracking-wide hover:bg-accent transition-colors"
-          >
-            {t("nav.book")}
-          </Link>
         </div>
-      </div>
+      )}
     </header>
   )
 }

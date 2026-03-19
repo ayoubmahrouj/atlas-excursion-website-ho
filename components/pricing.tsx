@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight, Check, Sparkles } from "lucide-react"
+import { MessageCircle, Plane, Car, Sparkles } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 const WHATSAPP_NUMBER = "212657193326"
@@ -8,121 +8,122 @@ const WHATSAPP_NUMBER = "212657193326"
 export function Pricing() {
   const { t, language } = useLanguage()
 
-  const handleWhatsApp = () => {
-    const message = t("pricing.whatsapp")
+  const handleWhatsApp = (service: string) => {
+    const message = language === "fr" 
+      ? `Bonjour, je souhaite reserver ${service} avec Atlas Excursion Tours.`
+      : `Hello, I would like to book ${service} with Atlas Excursion Tours.`
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
     window.open(url, "_blank")
   }
 
-  const plans = [
+  const services = [
     {
-      name: t("pricing.airport.title"),
-      price: "25",
-      currency: "EUR",
-      desc: t("pricing.airport.desc"),
-      features: language === "fr" 
-        ? ["Accueil personnalise", "Aide bagages", "Vehicule climatise", "Trajet direct"]
-        : ["Personal welcome", "Luggage help", "Air-conditioned", "Direct transfer"],
+      icon: Plane,
+      title: language === "fr" ? "Transferts Aeroport" : "Airport Transfers",
+      subtitle: language === "fr" ? "Ville" : "City",
+      desc: language === "fr" 
+        ? "Service de navette confortable depuis/vers l'aeroport de Marrakech Menara"
+        : "Comfortable shuttle service to/from Marrakech Menara Airport",
+      price: "250 MAD",
+      features: language === "fr"
+        ? ["Accueil personnalise", "Aide bagages", "Vehicule climatise", "Service ponctuel"]
+        : ["Personal welcome", "Luggage assistance", "Air-conditioned", "Punctual service"],
     },
     {
-      name: t("pricing.tours.title"),
-      price: "80",
-      currency: "EUR",
-      desc: t("pricing.tours.desc"),
+      icon: Car,
+      title: language === "fr" ? "Excursions Privees" : "Private Tours",
+      subtitle: language === "fr" ? "Journee Complete" : "Full Day",
+      desc: language === "fr"
+        ? "Excursions privees avec chauffeur professionnel et vehicule premium"
+        : "Private excursions with professional driver and premium vehicle",
+      price: "800 MAD",
       popular: true,
       features: language === "fr"
-        ? ["Chauffeur prive", "Vehicule premium", "Itineraire flexible", "Guide local inclus"]
-        : ["Private driver", "Premium vehicle", "Flexible route", "Local guide included"],
+        ? ["Chauffeur prive", "Vehicule Mercedes", "Itineraire flexible", "Eau offerte"]
+        : ["Private driver", "Mercedes vehicle", "Flexible itinerary", "Free water"],
     },
     {
-      name: t("pricing.custom.title"),
-      price: language === "fr" ? "Devis" : "Quote",
-      desc: t("pricing.custom.desc"),
+      icon: Sparkles,
+      title: language === "fr" ? "Sur Mesure" : "Custom",
+      subtitle: language === "fr" ? "Multi-jours" : "Multi-day",
+      desc: language === "fr"
+        ? "Circuit personnalise selon vos envies et votre planning"
+        : "Customized itinerary according to your wishes and schedule",
+      price: language === "fr" ? "Sur Devis" : "On Quote",
       features: language === "fr"
-        ? ["Circuit sur mesure", "Multi-jours", "Services VIP", "Conciergerie 24/7"]
-        : ["Custom itinerary", "Multi-day", "VIP services", "24/7 concierge"],
+        ? ["Circuit sur mesure", "Multi-destinations", "Services VIP", "Conciergerie 24/7"]
+        : ["Custom itinerary", "Multi-destinations", "VIP services", "24/7 concierge"],
     },
   ]
 
   return (
-    <section id="pricing" className="py-24 lg:py-32 bg-background">
-      <div className="container mx-auto px-6 lg:px-16">
+    <section id="pricing" className="py-16 md:py-24 bg-secondary/50">
+      <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 lg:mb-24">
-          <div className="gold-line mx-auto mb-6" />
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground">
-            {language === "fr" ? "Tarification Transparente" : "Transparent Pricing"}
-          </span>
-          <h2 className="font-display text-4xl lg:text-5xl xl:text-6xl mt-4 tracking-tight">
-            {t("pricing.title")}
+        <div className="text-center mb-12">
+          <h2 className="font-display text-3xl md:text-4xl font-medium text-foreground mb-4">
+            {language === "fr" ? "Nos Tarifs Detailles" : "Our Detailed Pricing"}
           </h2>
-          <p className="text-muted-foreground text-lg mt-6 leading-relaxed">
-            {t("pricing.subtitle")}
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            {language === "fr" 
+              ? "Des offres transparentes adaptees a tous les budgets"
+              : "Transparent offers adapted to all budgets"}
           </p>
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
-          {plans.map((plan, index) => (
+        <div className="grid md:grid-cols-3 gap-6">
+          {services.map((service, index) => (
             <div
               key={index}
-              className={`relative p-8 lg:p-10 transition-all duration-500 hover-lift ${
-                plan.popular 
-                  ? "bg-foreground text-background border-2 border-foreground" 
-                  : "bg-background border border-border hover:border-foreground"
-              }`}
+              className={`relative bg-card rounded-2xl p-6 border ${
+                service.popular ? "border-primary" : "border-border"
+              } card-hover`}
             >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-5 py-1.5 text-xs font-medium tracking-[0.15em] uppercase flex items-center gap-2">
-                  <Sparkles className="w-3 h-3" />
+              {service.popular && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-xs font-medium">
                   {language === "fr" ? "Populaire" : "Popular"}
                 </div>
               )}
 
-              <div className="space-y-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                  <service.icon className="w-6 h-6 text-primary" />
+                </div>
                 <div>
-                  <h3 className="text-xl font-medium tracking-wide">{plan.name}</h3>
-                  <p className={`text-sm mt-2 leading-relaxed ${plan.popular ? "text-background/70" : "text-muted-foreground"}`}>
-                    {plan.desc}
-                  </p>
+                  <h3 className="font-medium text-foreground">{service.title}</h3>
+                  <p className="text-sm text-muted-foreground">{service.subtitle}</p>
                 </div>
-
-                <div className="flex items-baseline gap-1 py-4 border-y border-current/10">
-                  {plan.currency ? (
-                    <>
-                      <span className="font-display text-5xl lg:text-6xl number-display">{plan.price}</span>
-                      <span className={`text-lg ${plan.popular ? "text-background/70" : "text-muted-foreground"}`}>{plan.currency}</span>
-                    </>
-                  ) : (
-                    <span className="font-display text-3xl lg:text-4xl">{plan.price}</span>
-                  )}
-                </div>
-
-                <ul className="space-y-4">
-                  {plan.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center gap-3">
-                      <div className={`w-5 h-5 flex items-center justify-center ${plan.popular ? "bg-accent" : "bg-accent/10"}`}>
-                        <Check className={`w-3 h-3 ${plan.popular ? "text-accent-foreground" : "text-accent"}`} />
-                      </div>
-                      <span className={`text-sm ${plan.popular ? "text-background/80" : "text-muted-foreground"}`}>
-                        {feature}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <button
-                  onClick={handleWhatsApp}
-                  className={`group w-full inline-flex items-center justify-center gap-3 px-6 py-4 text-sm font-medium tracking-wide transition-all ${
-                    plan.popular
-                      ? "bg-background text-foreground hover:bg-accent hover:text-accent-foreground"
-                      : "bg-foreground text-background hover:bg-accent hover:text-accent-foreground"
-                  }`}
-                >
-                  {t("pricing.cta")}
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
               </div>
+
+              <p className="text-muted-foreground text-sm mb-4">
+                {service.desc}
+              </p>
+
+              <div className="mb-6">
+                <span className="text-3xl font-bold text-primary">{service.price}</span>
+              </div>
+
+              <ul className="space-y-3 mb-6">
+                {service.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="w-1.5 h-1.5 bg-primary rounded-full" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                onClick={() => handleWhatsApp(service.title)}
+                className={`w-full py-3 font-medium rounded-full flex items-center justify-center gap-2 transition-all ${
+                  service.popular
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "bg-secondary text-foreground hover:bg-secondary/80"
+                }`}
+              >
+                <MessageCircle className="w-5 h-5" />
+                {language === "fr" ? "Reserver" : "Book Now"}
+              </button>
             </div>
           ))}
         </div>

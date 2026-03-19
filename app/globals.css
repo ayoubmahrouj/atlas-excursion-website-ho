@@ -4,26 +4,26 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #FFFFFF;
-  --foreground: #0A0A0A;
-  --card: #FFFFFF;
-  --card-foreground: #0A0A0A;
-  --popover: #FFFFFF;
-  --popover-foreground: #0A0A0A;
-  --primary: #0A0A0A;
-  --primary-foreground: #FFFFFF;
-  --secondary: #FAFAFA;
-  --secondary-foreground: #0A0A0A;
-  --muted: #F5F5F5;
-  --muted-foreground: #737373;
-  --accent: #B8860B;
-  --accent-foreground: #FFFFFF;
+  --background: #0A0A0A;
+  --foreground: #FFFFFF;
+  --card: #111111;
+  --card-foreground: #FFFFFF;
+  --popover: #111111;
+  --popover-foreground: #FFFFFF;
+  --primary: #C9A227;
+  --primary-foreground: #0A0A0A;
+  --secondary: #1A1A1A;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1A1A1A;
+  --muted-foreground: #A0A0A0;
+  --accent: #C9A227;
+  --accent-foreground: #0A0A0A;
   --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
-  --border: #E5E5E5;
-  --input: #FFFFFF;
-  --ring: #0A0A0A;
-  --radius: 0rem;
+  --border: #2A2A2A;
+  --input: #1A1A1A;
+  --ring: #C9A227;
+  --radius: 0.75rem;
 }
 
 @theme inline {
@@ -49,10 +49,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius));
-  --radius-md: calc(var(--radius));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius));
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
@@ -78,7 +78,7 @@ html {
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(60px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -91,149 +91,26 @@ html {
   to { opacity: 1; }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
-}
-
-@keyframes pulse-gold {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 134, 11, 0.4); }
-  50% { box-shadow: 0 0 0 15px rgba(184, 134, 11, 0); }
-}
-
-@keyframes line-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+@keyframes pulse-whatsapp {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+  50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeInUp 0.8s ease-out forwards;
 }
 
 .animate-fade-in {
-  animation: fadeIn 1s ease-out forwards;
+  animation: fadeIn 0.6s ease-out forwards;
 }
 
-.animate-slide-up {
-  animation: slideUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-scale-in {
-  animation: scaleIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-gold {
-  animation: pulse-gold 2s ease-in-out infinite;
-}
-
-.animate-line-grow {
-  animation: line-grow 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  transform-origin: left;
-}
-
-/* Delay utilities */
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-500 { animation-delay: 0.5s; }
-.delay-600 { animation-delay: 0.6s; }
-.delay-700 { animation-delay: 0.7s; }
-.delay-800 { animation-delay: 0.8s; }
-
-/* Initial state for animations */
-.opacity-0 { opacity: 0; }
-
-/* Hover effects */
-.hover-lift {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.15);
-}
-
-/* Text reveal */
-.text-reveal {
-  overflow: hidden;
-}
-
-.text-reveal > * {
-  display: inline-block;
-}
-
-/* Image parallax container */
-.parallax-container {
-  overflow: hidden;
-}
-
-.parallax-container img {
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.parallax-container:hover img {
-  transform: scale(1.05);
-}
-
-/* Underline animation */
-.animated-underline {
-  position: relative;
-}
-
-.animated-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: currentColor;
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.animated-underline:hover::after {
-  width: 100%;
+.animate-pulse-whatsapp {
+  animation: pulse-whatsapp 2s ease-in-out infinite;
 }
 
 /* Selection */
 ::selection {
-  background: var(--foreground);
+  background: var(--primary);
   color: var(--background);
 }
 
@@ -247,39 +124,28 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
+  background: var(--border);
+  border-radius: var(--radius);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--foreground);
+  background: var(--primary);
 }
 
-/* Gold accent line */
-.gold-line {
-  width: 60px;
-  height: 2px;
-  background: var(--accent);
+/* Button hover */
+.btn-primary {
+  @apply bg-primary text-primary-foreground font-medium rounded-full transition-all duration-300;
 }
 
-/* Card hover glow */
-.card-glow {
-  transition: all 0.5s ease;
+.btn-primary:hover {
+  @apply bg-primary/90 shadow-lg shadow-primary/25;
 }
 
-.card-glow:hover {
-  box-shadow: 0 0 40px rgba(184, 134, 11, 0.15);
+/* Card hover */
+.card-hover {
+  @apply transition-all duration-300;
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--foreground) 0%, var(--accent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Number counter style */
-.number-display {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+.card-hover:hover {
+  @apply border-primary/50;
 }
