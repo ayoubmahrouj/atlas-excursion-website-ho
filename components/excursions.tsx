@@ -130,7 +130,7 @@ export function Excursions() {
                 </p>
 
                 {/* Button */}
-                <div className="flex justify-start">
+                <div className="flex justify-center">
                   <button
                     onClick={() => handleWhatsApp(excursion.id)}
                     className="py-3.5 px-6 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all"
