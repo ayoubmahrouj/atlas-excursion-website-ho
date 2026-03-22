@@ -20,7 +20,22 @@ const excursions = [
     duration: "6h", 
     price: "65" 
   },
-  { id: "ourika", images: ["/excursions/ourika.jpg"], duration: "5h", price: "50" },
+  { 
+    id: "ourika", 
+    images: [
+      "/excursions/ourika-1.jpg",
+      "/excursions/ourika-2.jpg",
+      "/excursions/ourika-3.jpg",
+      "/excursions/ourika-4.jpg",
+      "/excursions/ourika-5.jpg",
+      "/excursions/ourika-6.jpg",
+      "/excursions/ourika-7.jpg",
+      "/excursions/ourika-8.jpg",
+      "/excursions/ourika-9.jpg",
+    ], 
+    duration: "5h", 
+    price: "50" 
+  },
   { id: "ouzoud", images: ["/excursions/ouzoud.jpg"], duration: "8h", price: "75" },
   { id: "essaouira", images: ["/excursions/essaouira.jpg"], duration: "10h", price: "100" },
   { id: "atlas", images: ["/excursions/atlas.jpg"], duration: "7h", price: "60" },
