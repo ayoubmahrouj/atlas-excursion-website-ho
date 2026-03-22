@@ -34,7 +34,7 @@ export function Pricing() {
       services: [
         { name: language === "fr" ? "3 Vallees" : "3 Valleys", price: "150" },
         { name: "Essaouira", price: "130" },
-        { name: "Ouarzazate", price: "120" },
+        { name: "Ouarzazate", price: "130" },
         { name: "Agadir", price: "150" },
         { name: "Rabat", price: "190" },
       ],
