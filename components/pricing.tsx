@@ -22,7 +22,7 @@ export function Pricing() {
       startPrice: "10",
       services: [
         { name: language === "fr" ? "Aeroport / Medina ou Gueliz" : "Airport / Medina or Gueliz", price: "10" },
-        { name: "Okaimden", price: "90" },
+        { name: "Marrakech - Casablanca", price: "140" },
         { name: "Agafay Transfer", price: "50" },
         { name: language === "fr" ? "Agafay Soiree" : "Agafay Evening", price: "70" },
       ],
@@ -30,10 +30,9 @@ export function Pricing() {
     {
       title: language === "fr" ? "Transferts Regionaux" : "Regional Transfers",
       color: "bg-green-500",
-      startPrice: "110",
+      startPrice: "130",
       services: [
-        { name: "Marrakech - Casablanca", price: "150" },
-        { name: language === "fr" ? "3 Vallees" : "3 Valleys", price: "110" },
+        { name: language === "fr" ? "3 Vallees" : "3 Valleys", price: "150" },
         { name: "Essaouira", price: "130" },
         { name: "Ouarzazate", price: "130" },
         { name: "Agadir", price: "150" },
@@ -43,14 +42,14 @@ export function Pricing() {
     {
       title: language === "fr" ? "Excursions & Tours" : "Excursions & Tours",
       color: "bg-primary",
-      startPrice: "40",
+      startPrice: "50",
       services: [
-        { name: "Ourika", price: "60" },
-        { name: "Ouzoud", price: "90" },
-        { name: language === "fr" ? "Desert d'Agafay" : "Agafay Desert", price: "70" },
-        { name: language === "fr" ? "Atlas & Imlil" : "Atlas & Imlil", price: "80" },
-        { name: language === "fr" ? "Vol Montgolfiere" : "Hot Air Balloon", price: "180" },
-        { name: "La Palmeraie", price: "40" },
+        { name: "La Palmeraie", price: "50" },
+        { name: "Agafay", price: "75" },
+        { name: "Imlil", price: "85" },
+        { name: "Ouirgane", price: "85" },
+        { name: "Essaouira", price: "130" },
+        { name: language === "fr" ? "3 Vallees" : "3 Valleys", price: "150" },
       ],
     },
   ]

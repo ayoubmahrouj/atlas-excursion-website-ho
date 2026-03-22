@@ -17,8 +17,7 @@ const excursions = [
       "/excursions/agafay-3.jpg",
       "/excursions/agafay-4.jpg",
     ],
-    duration: "6h", 
-    price: "65" 
+    price: "75" 
   },
   { 
     id: "ourika", 
@@ -33,8 +32,7 @@ const excursions = [
       "/excursions/ourika-8.jpg",
       "/excursions/ourika-9.jpg",
     ], 
-    duration: "5h", 
-    price: "50" 
+    price: "150" 
   },
   { 
     id: "ouzoud", 
@@ -46,7 +44,6 @@ const excursions = [
       "/excursions/ouzoud-5.jpg",
       "/excursions/ouzoud-6.jpg",
     ], 
-    duration: "8h", 
     price: "75" 
   },
   { 
@@ -58,8 +55,7 @@ const excursions = [
       "/excursions/essaouira-4.jpg",
       "/excursions/essaouira-5.jpg",
     ], 
-    duration: "10h", 
-    price: "100" 
+    price: "130" 
   },
   { 
     id: "imlil", 
@@ -71,8 +67,7 @@ const excursions = [
       "/excursions/imlil-5.jpg",
       "/excursions/imlil-6.jpg",
     ], 
-    duration: "6h", 
-    price: "55" 
+    price: "85" 
   },
   { 
     id: "merzouga", 
@@ -90,7 +85,6 @@ const excursions = [
       "/excursions/merzouga-11.jpg",
       "/excursions/merzouga-12.jpg",
     ], 
-    duration: "2-3 jours", 
     price: "180" 
   },
   { 
@@ -103,10 +97,9 @@ const excursions = [
       "/excursions/ouarzazate-4.jpg",
       "/excursions/ouarzazate-6.jpg",
     ], 
-    duration: "12h", 
     price: "120" 
   },
-  { id: "palmeraie", images: ["/excursions/palmeraie.jpg"], duration: "2h", price: "40" },
+  { id: "palmeraie", images: ["/excursions/palmeraie.jpg"], price: "50" },
   { 
     id: "ouirgane", 
     images: [
@@ -118,8 +111,7 @@ const excursions = [
       "/excursions/ouirgane-6.jpg",
       "/excursions/ouirgane-7.jpg",
     ], 
-    duration: "5h", 
-    price: "55" 
+    price: "85" 
   },
 ]
 
@@ -227,8 +219,9 @@ export function Excursions() {
                   alt={t(`excursion.${excursion.id}.name`)} 
                 />
                 {/* Price Badge */}
-                <div className="absolute top-5 left-5 bg-primary text-white px-4 py-2 rounded-xl font-bold text-lg shadow-lg z-10">
-                  {excursion.price}€
+                <div className="absolute top-5 left-5 bg-primary text-white px-4 py-2 rounded-xl shadow-lg z-10">
+                  <span className="text-xs opacity-80 block">{language === "fr" ? "A partir de" : "From"}</span>
+                  <span className="font-bold text-lg">{excursion.price}€</span>
                 </div>
               </div>
 
