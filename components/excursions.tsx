@@ -7,54 +7,14 @@ import { useLanguage } from "@/lib/language-context"
 const WHATSAPP_NUMBER = "212657193326"
 
 const excursions = [
-  {
-    id: "agafay",
-    image: "/excursions/agafay.jpg",
-    duration: "6h",
-    price: "65",
-  },
-  {
-    id: "ourika",
-    image: "/excursions/ourika.jpg",
-    duration: "5h",
-    price: "50",
-  },
-  {
-    id: "ouzoud",
-    image: "/excursions/ouzoud.jpg",
-    duration: "8h",
-    price: "75",
-  },
-  {
-    id: "essaouira",
-    image: "/excursions/essaouira.jpg",
-    duration: "10h",
-    price: "100",
-  },
-  {
-    id: "atlas",
-    image: "/excursions/atlas.jpg",
-    duration: "7h",
-    price: "60",
-  },
-  {
-    id: "ouarzazate",
-    image: "/excursions/ouarzazate.jpg",
-    duration: "12h",
-    price: "120",
-  },
-  {
-    id: "balloon",
-    image: "/excursions/balloon.jpg",
-    duration: "3h",
-    price: "180",
-  },
-  {
-    id: "palmeraie",
-    image: "/excursions/palmeraie.jpg",
-    duration: "2h",
-    price: "40",
-  },
+  { id: "agafay", image: "/excursions/agafay.jpg", duration: "6h", price: "65" },
+  { id: "ourika", image: "/excursions/ourika.jpg", duration: "5h", price: "50" },
+  { id: "ouzoud", image: "/excursions/ouzoud.jpg", duration: "8h", price: "75" },
+  { id: "essaouira", image: "/excursions/essaouira.jpg", duration: "10h", price: "100" },
+  { id: "atlas", image: "/excursions/atlas.jpg", duration: "7h", price: "60" },
+  { id: "ouarzazate", image: "/excursions/ouarzazate.jpg", duration: "12h", price: "120" },
+  { id: "balloon", image: "/excursions/balloon.jpg", duration: "3h", price: "180" },
+  { id: "palmeraie", image: "/excursions/palmeraie.jpg", duration: "2h", price: "40" },
 ]
 
 export function Excursions() {
@@ -66,69 +26,70 @@ export function Excursions() {
   }
 
   return (
-    <section id="excursions" className="py-16 md:py-24 bg-white">
+    <section id="excursions" className="py-20 md:py-28 bg-white">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
-            {language === "fr" ? "NOS MEILLEURES EXCURSIONS" : "OUR BEST EXCURSIONS"}
+        <div className="text-center mb-16">
+          <div className="inline-block bg-primary/10 text-primary text-xs font-bold tracking-wider px-5 py-2 rounded-full mb-5 uppercase">
+            {language === "fr" ? "Nos Meilleures Excursions" : "Our Best Excursions"}
           </div>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
             {language === "fr" ? "Excursions Populaires" : "Popular Excursions"}
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             {language === "fr" 
               ? "Decouvrez les merveilles du Maroc avec nos excursions privees"
               : "Discover the wonders of Morocco with our private excursions"}
           </p>
         </div>
 
-        {/* Excursions List - Alternating Layout */}
-        <div className="space-y-8 max-w-5xl mx-auto">
+        {/* Excursions List */}
+        <div className="space-y-12 max-w-6xl mx-auto">
           {excursions.map((excursion, index) => (
             <article
               key={excursion.id}
-              className={`flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} bg-white rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-lg transition-shadow animate-fade-in-up`}
-              style={{ animationDelay: `${index * 0.05}s` }}
+              className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} bg-white rounded-3xl overflow-hidden border border-border shadow-sm hover:shadow-xl transition-all duration-300`}
             >
               {/* Image */}
-              <div className="relative w-full md:w-2/5 h-56 md:h-auto md:min-h-[280px]">
+              <div className="relative w-full lg:w-1/2 h-72 md:h-80 lg:h-[400px]">
                 <Image
                   src={excursion.image}
                   alt={t(`excursion.${excursion.id}.name`)}
                   fill
                   className="object-cover"
                 />
-                {/* Price badge */}
-                <div className="absolute top-4 left-4 bg-primary text-white px-3 py-1.5 rounded-lg font-bold text-sm">
+                {/* Price Badge */}
+                <div className="absolute top-5 left-5 bg-primary text-white px-4 py-2 rounded-xl font-bold text-lg shadow-lg">
                   {excursion.price}€
                 </div>
               </div>
 
               {/* Content */}
-              <div className="flex-1 p-6 md:p-8 flex flex-col justify-center">
-                <h3 className="font-display text-xl md:text-2xl font-bold text-foreground mb-2">
+              <div className="flex-1 p-8 md:p-10 lg:p-12 flex flex-col justify-center">
+                {/* Title */}
+                <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
                   {t(`excursion.${excursion.id}.name`)}
                 </h3>
                 
                 {/* Rating & Meta */}
-                <div className="flex flex-wrap items-center gap-3 mb-3">
+                <div className="flex flex-wrap items-center gap-4 mb-5">
                   <div className="flex items-center gap-1">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                      <Star key={i} className="w-5 h-5 fill-primary text-primary" />
                     ))}
                   </div>
-                  <span className="flex items-center gap-1 text-sm text-muted-foreground">
-                    <Clock className="w-4 h-4" />
+                  <span className="flex items-center gap-2 text-muted-foreground">
+                    <Clock className="w-5 h-5" />
                     {excursion.duration}
                   </span>
-                  <span className="flex items-center gap-1 text-sm text-muted-foreground">
-                    <MapPin className="w-4 h-4" />
+                  <span className="flex items-center gap-2 text-muted-foreground">
+                    <MapPin className="w-5 h-5" />
                     Marrakech
                   </span>
                 </div>
                 
-                <p className="text-muted-foreground text-sm md:text-base mb-5 leading-relaxed line-clamp-3">
+                {/* Description */}
+                <p className="text-muted-foreground text-base md:text-lg mb-8 leading-relaxed">
                   {t(`excursion.${excursion.id}.desc`)}
                 </p>
 
@@ -136,9 +97,9 @@ export function Excursions() {
                 <div>
                   <button
                     onClick={() => handleWhatsApp(excursion.id)}
-                    className="px-6 py-3 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all text-sm"
+                    className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] text-white font-semibold rounded-full hover:brightness-110 transition-all shadow-md"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-5 h-5" />
                     {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
                   </button>
                 </div>

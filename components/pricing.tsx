@@ -18,6 +18,7 @@ export function Pricing() {
   const pricingCategories = [
     {
       title: language === "fr" ? "Transferts Aeroport & Ville" : "Airport & City Transfers",
+      color: "bg-blue-500",
       startPrice: "10",
       services: [
         { name: language === "fr" ? "Aeroport / Medina ou Gueliz" : "Airport / Medina or Gueliz", price: "10" },
@@ -28,6 +29,7 @@ export function Pricing() {
     },
     {
       title: language === "fr" ? "Transferts Regionaux" : "Regional Transfers",
+      color: "bg-green-500",
       startPrice: "110",
       services: [
         { name: "Marrakech - Casablanca", price: "150" },
@@ -39,7 +41,8 @@ export function Pricing() {
       ],
     },
     {
-      title: language === "fr" ? "Excursions & Tours Speciaux" : "Excursions & Special Tours",
+      title: language === "fr" ? "Excursions & Tours" : "Excursions & Tours",
+      color: "bg-primary",
       startPrice: "40",
       services: [
         { name: "Ourika", price: "60" },
@@ -53,17 +56,17 @@ export function Pricing() {
   ]
 
   return (
-    <section id="tarifs" className="py-16 md:py-24 bg-secondary">
+    <section id="tarifs" className="py-20 md:py-28 bg-secondary">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="bg-[#0D0D0D] rounded-2xl p-8 md:p-12 text-center mb-10">
-          <div className="inline-block bg-primary/20 text-primary text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
-            {language === "fr" ? "NOS TARIFS" : "OUR RATES"}
+        <div className="bg-[#0A0A0A] rounded-3xl p-10 md:p-16 text-center mb-14">
+          <div className="inline-block bg-primary/20 text-primary text-xs font-bold tracking-wider px-5 py-2 rounded-full mb-5 uppercase">
+            {language === "fr" ? "Nos Tarifs" : "Our Rates"}
           </div>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-3">
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-white mb-4">
             {language === "fr" ? "Nos Tarifs Detailles" : "Our Detailed Rates"}
           </h2>
-          <p className="text-white/70 max-w-xl mx-auto">
+          <p className="text-white/60 text-lg max-w-2xl mx-auto">
             {language === "fr" 
               ? "Des offres transparentes adaptees a la taille de votre groupe"
               : "Transparent offers adapted to your group size"}
@@ -71,48 +74,41 @@ export function Pricing() {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {pricingCategories.map((category, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl border border-border overflow-hidden shadow-sm hover:shadow-lg transition-shadow animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
             >
               {/* Card Header */}
-              <div className="p-6 border-b border-border">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <Star className="w-5 h-5 text-primary fill-primary" />
-                    <h3 className="font-display text-lg font-bold text-foreground">
-                      {category.title}
-                    </h3>
-                  </div>
+              <div className={`${category.color} p-6 text-white`}>
+                <div className="flex items-center gap-2 mb-3">
+                  <Star className="w-5 h-5 fill-white/30" />
+                  <h3 className="font-display text-xl font-bold">{category.title}</h3>
                 </div>
-                <div className="bg-primary text-white px-4 py-2 rounded-lg inline-block">
-                  <div className="text-xs uppercase tracking-wider opacity-90">
-                    {language === "fr" ? "Des" : "From"}
-                  </div>
-                  <div className="text-2xl font-bold">{category.startPrice}€</div>
+                <div className="flex items-baseline gap-1">
+                  <span className="text-sm opacity-80">{language === "fr" ? "Des" : "From"}</span>
+                  <span className="text-4xl font-bold">{category.startPrice}€</span>
                 </div>
               </div>
 
               {/* Services Table */}
               <div className="p-6">
                 {/* Table Header */}
-                <div className="flex justify-between items-center pb-3 mb-3 border-b border-border">
-                  <span className="font-semibold text-foreground text-sm">Service</span>
-                  <span className="font-semibold text-foreground text-sm">1-7 PAX</span>
+                <div className="flex justify-between items-center pb-4 mb-4 border-b-2 border-border">
+                  <span className="font-bold text-foreground">Service</span>
+                  <span className="font-bold text-foreground">1-7 PAX</span>
                 </div>
                 
                 {/* Table Rows */}
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {category.services.map((service, idx) => (
                     <div 
                       key={idx}
                       className="flex justify-between items-center py-2 border-b border-border/50 last:border-b-0"
                     >
-                      <span className="text-muted-foreground text-sm">{service.name}</span>
-                      <span className="text-foreground font-semibold text-sm">{service.price}€</span>
+                      <span className="text-muted-foreground">{service.name}</span>
+                      <span className="font-bold text-foreground">{service.price}€</span>
                     </div>
                   ))}
                 </div>
@@ -120,9 +116,9 @@ export function Pricing() {
                 {/* CTA Button */}
                 <button
                   onClick={() => handleWhatsApp(category.title)}
-                  className="w-full mt-6 px-6 py-3 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all text-sm"
+                  className="w-full mt-8 px-6 py-4 bg-[#25D366] text-white font-semibold rounded-full flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-md"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-5 h-5" />
                   {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
                 </button>
               </div>
