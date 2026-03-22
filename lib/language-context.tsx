@@ -64,8 +64,8 @@ const translations = {
     "excursion.balloon.whatsapp": "Bonjour, je souhaite réserver le Vol en Montgolfière avec Atlas Excursion Tours.",
 
     "excursion.palmeraie.name": "La Palmeraie",
-    "excursion.palmeraie.desc": "Balade en quad ou à dos de chameau dans la palmeraie légendaire de Marrakech.",
-    "excursion.palmeraie.whatsapp": "Bonjour, je souhaite réserver l'excursion La Palmeraie avec Atlas Excursion Tours.",
+    "excursion.palmeraie.desc": "Balade en quad ou a dos de chameau dans la palmeraie legendaire de Marrakech.",
+    "excursion.palmeraie.whatsapp": "Bonjour, je souhaite reserver l'excursion La Palmeraie avec Atlas Excursion Tours.",
 
     // Transport
     "transport.title": "Transport VIP",
