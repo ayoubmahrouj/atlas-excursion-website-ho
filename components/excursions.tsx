@@ -62,7 +62,25 @@ const excursions = [
     price: "100" 
   },
   { id: "atlas", images: ["/excursions/atlas.jpg"], duration: "7h", price: "60" },
-  { id: "ouarzazate", images: ["/excursions/ouarzazate.jpg"], duration: "12h", price: "120" },
+  { 
+    id: "merzouga", 
+    images: [
+      "/excursions/merzouga-1.jpg",
+      "/excursions/merzouga-2.jpg",
+      "/excursions/merzouga-3.jpg",
+      "/excursions/merzouga-4.jpg",
+      "/excursions/merzouga-5.jpg",
+      "/excursions/merzouga-6.jpg",
+      "/excursions/merzouga-7.jpg",
+      "/excursions/merzouga-8.jpg",
+      "/excursions/merzouga-9.jpg",
+      "/excursions/merzouga-10.jpg",
+      "/excursions/merzouga-11.jpg",
+      "/excursions/merzouga-12.jpg",
+    ], 
+    duration: "2-3 jours", 
+    price: "180" 
+  },
   { id: "balloon", images: ["/excursions/balloon.jpg"], duration: "3h", price: "180" },
   { id: "palmeraie", images: ["/excursions/palmeraie.jpg"], duration: "2h", price: "40" },
 ]

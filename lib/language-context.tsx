@@ -55,9 +55,9 @@ const translations = {
     "excursion.atlas.desc": "Randonnée dans les montagnes de l'Atlas avec vues panoramiques et villages traditionnels.",
     "excursion.atlas.whatsapp": "Bonjour, je souhaite réserver l'excursion Haut Atlas & Imlil avec Atlas Excursion Tours.",
 
-    "excursion.ouarzazate.name": "Ouarzazate & Aït Ben Haddou",
-    "excursion.ouarzazate.desc": "La porte du désert et le célèbre ksar classé au patrimoine mondial de l'UNESCO.",
-    "excursion.ouarzazate.whatsapp": "Bonjour, je souhaite réserver l'excursion Ouarzazate & Aït Ben Haddou avec Atlas Excursion Tours.",
+    "excursion.merzouga.name": "Desert de Merzouga",
+    "excursion.merzouga.desc": "Aventure epique dans les dunes de l'Erg Chebbi. Balade a dos de chameau, bivouac sous les etoiles et lever de soleil magique.",
+    "excursion.merzouga.whatsapp": "Bonjour, je souhaite reserver l'excursion Desert de Merzouga avec Atlas Excursion Tours.",
 
     "excursion.balloon.name": "Vol en Montgolfière",
     "excursion.balloon.desc": "Survolez Marrakech et ses environs au lever du soleil pour une expérience inoubliable.",
@@ -159,9 +159,9 @@ const translations = {
     "excursion.atlas.desc": "Hiking in the Atlas Mountains with panoramic views and traditional villages.",
     "excursion.atlas.whatsapp": "Hello, I would like to book the High Atlas & Imlil excursion with Atlas Excursion Tours.",
 
-    "excursion.ouarzazate.name": "Ouarzazate & Ait Ben Haddou",
-    "excursion.ouarzazate.desc": "The gateway to the desert and the famous UNESCO World Heritage ksar.",
-    "excursion.ouarzazate.whatsapp": "Hello, I would like to book the Ouarzazate & Ait Ben Haddou excursion with Atlas Excursion Tours.",
+    "excursion.merzouga.name": "Merzouga Desert",
+    "excursion.merzouga.desc": "Epic adventure in the Erg Chebbi dunes. Camel ride, bivouac under the stars and magical sunrise.",
+    "excursion.merzouga.whatsapp": "Hello, I would like to book the Merzouga Desert excursion with Atlas Excursion Tours.",
 
     "excursion.balloon.name": "Hot Air Balloon",
     "excursion.balloon.desc": "Fly over Marrakech and its surroundings at sunrise for an unforgettable experience.",
