@@ -129,17 +129,11 @@ export function Excursions() {
                   {t(`excursion.${excursion.id}.desc`)}
                 </p>
 
-                {/* Buttons */}
-                <div className="flex flex-col sm:flex-row gap-3">
+                {/* Button */}
+                <div className="flex justify-start">
                   <button
                     onClick={() => handleWhatsApp(excursion.id)}
-                    className="flex-1 py-3.5 btn-gold flex items-center justify-center gap-2"
-                  >
-                    {language === "fr" ? "Reserver" : "Book Now"}
-                  </button>
-                  <button
-                    onClick={() => handleWhatsApp(excursion.id)}
-                    className="flex-1 py-3.5 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all"
+                    className="py-3.5 px-6 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all"
                   >
                     <MessageCircle className="w-5 h-5" />
                     {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
