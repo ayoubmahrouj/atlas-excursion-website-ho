@@ -46,10 +46,13 @@ export function Pricing() {
       services: [
         { name: "La Palmeraie", price: "50" },
         { name: "Agafay", price: "75" },
+        { name: "Ouzoud", price: "75" },
         { name: "Imlil", price: "85" },
         { name: "Ouirgane", price: "85" },
+        { name: "Ouarzazate", price: "120" },
         { name: "Essaouira", price: "130" },
-        { name: language === "fr" ? "3 Vallees" : "3 Valleys", price: "150" },
+        { name: language === "fr" ? "Ourika (3 Vallees)" : "Ourika (3 Valleys)", price: "150" },
+        { name: "Merzouga", price: "180" },
       ],
     },
   ]
@@ -86,7 +89,7 @@ export function Pricing() {
                   <h3 className="font-display text-xl font-bold">{category.title}</h3>
                 </div>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-sm opacity-80">{language === "fr" ? "Des" : "From"}</span>
+                  <span className="text-sm opacity-80">{language === "fr" ? "A partir de" : "From"}</span>
                   <span className="text-4xl font-bold">{category.startPrice}€</span>
                 </div>
               </div>
