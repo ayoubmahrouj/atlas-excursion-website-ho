@@ -40,7 +40,7 @@ export function Pricing() {
     },
     {
       title: language === "fr" ? "Excursions & Tours Speciaux" : "Excursions & Special Tours",
-      startPrice: "60",
+      startPrice: "40",
       services: [
         { name: "Ourika", price: "60" },
         { name: "Ouzoud", price: "90" },
@@ -53,14 +53,17 @@ export function Pricing() {
   ]
 
   return (
-    <section id="tarifs" className="py-20 md:py-32">
+    <section id="tarifs" className="py-16 md:py-24 bg-secondary">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="bg-gradient-to-r from-[#1a5f2a] to-[#2d8a3e] rounded-2xl p-8 md:p-12 text-center mb-12">
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-4">
+        <div className="bg-[#0D0D0D] rounded-2xl p-8 md:p-12 text-center mb-10">
+          <div className="inline-block bg-primary/20 text-primary text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+            {language === "fr" ? "NOS TARIFS" : "OUR RATES"}
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-3">
             {language === "fr" ? "Nos Tarifs Detailles" : "Our Detailed Rates"}
           </h2>
-          <p className="text-white/80 max-w-xl mx-auto text-lg">
+          <p className="text-white/70 max-w-xl mx-auto">
             {language === "fr" 
               ? "Des offres transparentes adaptees a la taille de votre groupe"
               : "Transparent offers adapted to your group size"}
@@ -68,62 +71,60 @@ export function Pricing() {
         </div>
 
         {/* Pricing Cards */}
-        <div className="space-y-8 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {pricingCategories.map((category, index) => (
             <div
               key={index}
-              className="bg-card rounded-2xl border-l-4 border-l-[#E67E22] border border-border/50 overflow-hidden animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.15}s` }}
+              className="bg-white rounded-2xl border border-border overflow-hidden shadow-sm hover:shadow-lg transition-shadow animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
               {/* Card Header */}
-              <div className="p-6 md:p-8">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                  <div className="flex items-center gap-3">
-                    <Star className="w-6 h-6 text-[#E67E22] fill-[#E67E22]" />
-                    <h3 className="font-display text-xl md:text-2xl font-medium text-foreground">
+              <div className="p-6 border-b border-border">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <Star className="w-5 h-5 text-primary fill-primary" />
+                    <h3 className="font-display text-lg font-bold text-foreground">
                       {category.title}
                     </h3>
                   </div>
-                  <div className="bg-[#E67E22] text-white px-4 py-2 rounded-lg text-center self-start sm:self-auto">
-                    <div className="text-xs uppercase tracking-wider">
-                      {language === "fr" ? "Des" : "From"}
-                    </div>
-                    <div className="text-xl font-bold">{category.startPrice}&#8364;</div>
-                  </div>
                 </div>
-
-                {/* Services Table */}
-                <div className="border border-border/50 rounded-xl overflow-hidden">
-                  {/* Table Header */}
-                  <div className="flex justify-between items-center px-4 py-3 bg-secondary/50 border-b border-border/50">
-                    <span className="font-medium text-foreground text-sm">Service</span>
-                    <span className="font-medium text-foreground text-sm">1-7 PAX</span>
+                <div className="bg-primary text-white px-4 py-2 rounded-lg inline-block">
+                  <div className="text-xs uppercase tracking-wider opacity-90">
+                    {language === "fr" ? "Des" : "From"}
                   </div>
-                  
-                  {/* Table Rows */}
+                  <div className="text-2xl font-bold">{category.startPrice}€</div>
+                </div>
+              </div>
+
+              {/* Services Table */}
+              <div className="p-6">
+                {/* Table Header */}
+                <div className="flex justify-between items-center pb-3 mb-3 border-b border-border">
+                  <span className="font-semibold text-foreground text-sm">Service</span>
+                  <span className="font-semibold text-foreground text-sm">1-7 PAX</span>
+                </div>
+                
+                {/* Table Rows */}
+                <div className="space-y-3">
                   {category.services.map((service, idx) => (
                     <div 
                       key={idx}
-                      className={`flex justify-between items-center px-4 py-3 ${
-                        idx !== category.services.length - 1 ? "border-b border-border/30" : ""
-                      }`}
+                      className="flex justify-between items-center py-2 border-b border-border/50 last:border-b-0"
                     >
-                      <span className="text-foreground/80 text-sm md:text-base">{service.name}</span>
-                      <span className="text-foreground font-medium text-sm md:text-base">{service.price}&#8364;</span>
+                      <span className="text-muted-foreground text-sm">{service.name}</span>
+                      <span className="text-foreground font-semibold text-sm">{service.price}€</span>
                     </div>
                   ))}
                 </div>
 
                 {/* CTA Button */}
-                <div className="flex justify-end mt-6">
-                  <button
-                    onClick={() => handleWhatsApp(category.title)}
-                    className="px-6 py-3 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all text-sm"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
-                  </button>
-                </div>
+                <button
+                  onClick={() => handleWhatsApp(category.title)}
+                  className="w-full mt-6 px-6 py-3 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all text-sm"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
+                </button>
               </div>
             </div>
           ))}

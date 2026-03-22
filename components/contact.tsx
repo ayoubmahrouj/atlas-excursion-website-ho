@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { Phone, MapPin, Clock, MessageCircle, Instagram } from "lucide-react"
+import { Phone, MapPin, MessageCircle, Instagram } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 const WHATSAPP_NUMBER = "212657193326"
@@ -17,91 +17,79 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-card/50">
+    <section id="contact" className="py-16 md:py-24 bg-secondary">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-foreground mb-4">
+        <div className="text-center mb-12">
+          <div className="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+            {language === "fr" ? "CONTACTEZ-NOUS" : "CONTACT US"}
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
             {language === "fr" ? "Contactez-nous" : "Contact Us"}
           </h2>
-          <p className="text-foreground/60 max-w-xl mx-auto text-lg">
+          <p className="text-muted-foreground max-w-xl mx-auto">
             {language === "fr" 
-              ? "Nous sommes a votre disposition 24h/24 et 7j/7"
-              : "We are at your service 24/7"}
+              ? "Nous sommes a votre disposition 24h/24 et 7j/7, Marrakech"
+              : "We are at your service 24/7, Marrakech"}
           </p>
         </div>
 
-        {/* Contact Card */}
-        <div className="max-w-2xl mx-auto">
-          <div className="bg-card rounded-3xl p-8 md:p-10 border border-border/50 card-luxury animate-fade-in-up">
-            {/* Logo */}
-            <div className="flex justify-center mb-10">
-              <div className="relative">
-                <div className="absolute inset-0 blur-2xl bg-primary/20 rounded-full scale-150" />
-                <Image
-                  src="/logo.jpeg"
-                  alt="Atlas Excursion Tours"
-                  width={200}
-                  height={100}
-                  className="relative h-20 w-auto"
-                />
-              </div>
+        {/* Contact Cards */}
+        <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-10">
+          {/* WhatsApp */}
+          <button
+            onClick={handleWhatsApp}
+            className="bg-[#25D366] rounded-2xl p-6 text-center hover:brightness-110 transition-all"
+          >
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <MessageCircle className="w-6 h-6 text-white" />
             </div>
+            <div className="text-white font-semibold mb-1">WhatsApp</div>
+            <div className="text-white/80 text-sm">+212 657 193 326</div>
+          </button>
 
-            {/* Contact Info */}
-            <div className="space-y-4 mb-10">
-              <div className="flex items-center gap-4 p-5 bg-background/50 rounded-2xl border border-border/30">
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <div className="text-sm text-foreground/50">Location</div>
-                  <div className="font-medium text-foreground">Marrakech, Maroc</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 p-5 bg-background/50 rounded-2xl border border-border/30">
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <div className="text-sm text-foreground/50">WhatsApp / {language === "fr" ? "Telephone" : "Phone"}</div>
-                  <div className="font-medium text-foreground">+212 657 193 326</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 p-5 bg-background/50 rounded-2xl border border-border/30">
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <div className="text-sm text-foreground/50">
-                    {language === "fr" ? "Disponibilite" : "Availability"}
-                  </div>
-                  <div className="font-medium text-foreground">24/7</div>
-                </div>
-              </div>
+          {/* Phone */}
+          <a
+            href="tel:+212657193326"
+            className="bg-primary rounded-2xl p-6 text-center hover:brightness-110 transition-all"
+          >
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Phone className="w-6 h-6 text-white" />
             </div>
+            <div className="text-white font-semibold mb-1">{language === "fr" ? "Telephone" : "Phone"}</div>
+            <div className="text-white/80 text-sm">+212 657 193 326</div>
+          </a>
 
-            {/* CTA Buttons */}
-            <div className="space-y-4">
-              <button
-                onClick={handleWhatsApp}
-                className="w-full py-4 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-3 hover:bg-[#25D366]/90 transition-all hover:shadow-lg hover:shadow-[#25D366]/25 text-lg"
-              >
-                <MessageCircle className="w-6 h-6" />
-                WhatsApp
-              </button>
+          {/* Instagram */}
+          <a
+            href="https://www.instagram.com/atlas_excursion_tours"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-gradient-to-br from-purple-600 to-pink-500 rounded-2xl p-6 text-center hover:brightness-110 transition-all"
+          >
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Instagram className="w-6 h-6 text-white" />
+            </div>
+            <div className="text-white font-semibold mb-1">Instagram</div>
+            <div className="text-white/80 text-sm">@atlas_excursion_tours</div>
+          </a>
+        </div>
 
-              <a
-                href="https://www.instagram.com/atlas_excursion_tours"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium rounded-full flex items-center justify-center gap-3 hover:opacity-90 transition-all text-lg"
-              >
-                <Instagram className="w-6 h-6" />
-                Instagram
-              </a>
+        {/* Location Card */}
+        <div className="max-w-md mx-auto">
+          <div className="bg-[#0D0D0D] rounded-2xl p-6 text-center">
+            <div className="flex justify-center mb-4">
+              <Image
+                src="/logo.jpeg"
+                alt="Atlas Excursion Tours"
+                width={140}
+                height={70}
+                className="h-14 w-auto"
+              />
+            </div>
+            <div className="flex items-center justify-center gap-2 text-white">
+              <MapPin className="w-5 h-5 text-primary" />
+              <span>Marrakech, Maroc</span>
             </div>
           </div>
         </div>

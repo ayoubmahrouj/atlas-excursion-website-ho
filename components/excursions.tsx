@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { MessageCircle, Clock, MapPin } from "lucide-react"
+import { MessageCircle, Clock, MapPin, Star } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 const WHATSAPP_NUMBER = "212657193326"
@@ -66,76 +66,79 @@ export function Excursions() {
   }
 
   return (
-    <section id="excursions" className="py-20 md:py-32 bg-background">
+    <section id="excursions" className="py-16 md:py-24 bg-white">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-foreground mb-4">
+        <div className="text-center mb-12">
+          <div className="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+            {language === "fr" ? "NOS MEILLEURES EXCURSIONS" : "OUR BEST EXCURSIONS"}
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
             {language === "fr" ? "Excursions Populaires" : "Popular Excursions"}
           </h2>
-          <p className="text-foreground/60 max-w-xl mx-auto text-lg">
+          <p className="text-muted-foreground max-w-xl mx-auto">
             {language === "fr" 
               ? "Decouvrez les merveilles du Maroc avec nos excursions privees"
               : "Discover the wonders of Morocco with our private excursions"}
           </p>
         </div>
 
-        {/* Excursions List */}
-        <div className="space-y-10">
+        {/* Excursions List - Alternating Layout */}
+        <div className="space-y-8 max-w-5xl mx-auto">
           {excursions.map((excursion, index) => (
             <article
               key={excursion.id}
-              className="group bg-card rounded-3xl overflow-hidden border border-border/50 card-luxury animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className={`flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} bg-white rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-lg transition-shadow animate-fade-in-up`}
+              style={{ animationDelay: `${index * 0.05}s` }}
             >
-              {/* Image with overlay */}
-              <div className="relative h-56 md:h-72 overflow-hidden">
+              {/* Image */}
+              <div className="relative w-full md:w-2/5 h-56 md:h-auto md:min-h-[280px]">
                 <Image
                   src={excursion.image}
                   alt={t(`excursion.${excursion.id}.name`)}
                   fill
-                  className="object-cover img-zoom"
+                  className="object-cover"
                 />
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
-                
                 {/* Price badge */}
-                <div className="absolute top-4 right-4">
-                  <span className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-bold gold-glow">
-                    {excursion.price} €
-                  </span>
-                </div>
-
-                {/* Duration & Location */}
-                <div className="absolute bottom-4 left-4 flex items-center gap-3">
-                  <span className="flex items-center gap-1.5 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm text-foreground">
-                    <Clock className="w-4 h-4 text-primary" />
-                    {excursion.duration}
-                  </span>
-                  <span className="flex items-center gap-1.5 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm text-foreground">
-                    <MapPin className="w-4 h-4 text-primary" />
-                    Marrakech
-                  </span>
+                <div className="absolute top-4 left-4 bg-primary text-white px-3 py-1.5 rounded-lg font-bold text-sm">
+                  {excursion.price}€
                 </div>
               </div>
 
               {/* Content */}
-              <div className="p-6 md:p-8">
-                <h3 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-3">
+              <div className="flex-1 p-6 md:p-8 flex flex-col justify-center">
+                <h3 className="font-display text-xl md:text-2xl font-bold text-foreground mb-2">
                   {t(`excursion.${excursion.id}.name`)}
                 </h3>
                 
-                <p className="text-foreground/60 text-base md:text-lg mb-6 leading-relaxed">
+                {/* Rating & Meta */}
+                <div className="flex flex-wrap items-center gap-3 mb-3">
+                  <div className="flex items-center gap-1">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                    ))}
+                  </div>
+                  <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                    <Clock className="w-4 h-4" />
+                    {excursion.duration}
+                  </span>
+                  <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                    <MapPin className="w-4 h-4" />
+                    Marrakech
+                  </span>
+                </div>
+                
+                <p className="text-muted-foreground text-sm md:text-base mb-5 leading-relaxed line-clamp-3">
                   {t(`excursion.${excursion.id}.desc`)}
                 </p>
 
                 {/* Button */}
-                <div className="flex justify-center">
+                <div>
                   <button
                     onClick={() => handleWhatsApp(excursion.id)}
-                    className="py-3.5 px-6 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all"
+                    className="px-6 py-3 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all text-sm"
                   >
-                    <MessageCircle className="w-5 h-5" />
+                    <MessageCircle className="w-4 h-4" />
                     {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
                   </button>
                 </div>

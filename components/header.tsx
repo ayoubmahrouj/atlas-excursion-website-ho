@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Menu, X } from "lucide-react"
+import { Menu, X, Globe } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 export function Header() {
@@ -23,46 +23,38 @@ export function Header() {
     { href: "#", label: language === "fr" ? "Accueil" : "Home" },
     { href: "#excursions", label: "Excursions" },
     { href: "#tarifs", label: language === "fr" ? "Tarifs" : "Pricing" },
-    { href: "#reviews", label: language === "fr" ? "Avis" : "Reviews" },
     { href: "#contact", label: "Contact" },
   ]
 
-  const handleBookNow = () => {
-    const message = language === "fr" 
-      ? "Bonjour, je souhaite faire une reservation avec Atlas Excursion Tours."
-      : "Hello, I would like to make a reservation with Atlas Excursion Tours."
-    window.open(`https://wa.me/212657193326?text=${encodeURIComponent(message)}`, "_blank")
-  }
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? "glass border-b border-border/50" 
-          : "bg-transparent"
+          ? "bg-white shadow-md" 
+          : "bg-white"
       }`}
     >
       <div className="container mx-auto px-4">
-        <nav className="flex items-center justify-between h-20">
+        <nav className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <Image
               src="/logo.jpeg"
               alt="Atlas Excursion Tours"
-              width={140}
-              height={70}
-              className="h-14 w-auto"
+              width={120}
+              height={60}
+              className="h-12 md:h-14 w-auto"
               priority
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm text-foreground/80 hover:text-primary transition-colors duration-300"
+                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
               >
                 {item.label}
               </Link>
@@ -70,46 +62,30 @@ export function Header() {
           </div>
 
           {/* Right side */}
-          <div className="flex items-center gap-4">
-            {/* Book Now Button - Desktop */}
-            <button
-              onClick={handleBookNow}
-              className="hidden lg:flex px-6 py-2.5 btn-gold text-sm"
-            >
-              {language === "fr" ? "Reserver" : "Book Now"}
-            </button>
-
+          <div className="flex items-center gap-3">
             {/* Language Switcher */}
-            <div className="hidden md:flex items-center gap-1 text-sm">
-              <button
-                onClick={() => setLanguage("fr")}
-                className={`px-2 py-1 transition-colors ${
-                  language === "fr" ? "text-primary font-medium" : "text-foreground/60 hover:text-foreground"
-                }`}
+            <div className="hidden md:flex items-center gap-2 border border-border rounded-full px-3 py-1.5">
+              <Globe className="w-4 h-4 text-muted-foreground" />
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as "fr" | "en")}
+                className="bg-transparent text-sm font-medium outline-none cursor-pointer"
               >
-                FR
-              </button>
-              <span className="text-foreground/30">|</span>
-              <button
-                onClick={() => setLanguage("en")}
-                className={`px-2 py-1 transition-colors ${
-                  language === "en" ? "text-primary font-medium" : "text-foreground/60 hover:text-foreground"
-                }`}
-              >
-                EN
-              </button>
+                <option value="fr">FR</option>
+                <option value="en">EN</option>
+              </select>
             </div>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden w-10 h-10 flex items-center justify-center rounded-full bg-card border border-border"
+              className="md:hidden w-10 h-10 flex items-center justify-center"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-5 h-5 text-primary" />
+                <X className="w-6 h-6" />
               ) : (
-                <Menu className="w-5 h-5 text-primary" />
+                <Menu className="w-6 h-6" />
               )}
             </button>
           </div>
@@ -118,46 +94,38 @@ export function Header() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden glass border-t border-border/50 animate-fade-in">
-          <div className="container mx-auto px-4 py-6 space-y-4">
+        <div className="md:hidden bg-white border-t border-border animate-fade-in">
+          <div className="container mx-auto px-4 py-4 space-y-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block py-3 text-foreground hover:text-primary transition-colors border-b border-border/30"
+                className="block py-3 text-foreground hover:text-primary transition-colors font-medium"
               >
                 {item.label}
               </Link>
             ))}
             
             {/* Mobile Language Switcher */}
-            <div className="flex items-center gap-4 pt-4">
+            <div className="flex items-center gap-3 pt-4 border-t border-border mt-4">
               <button
-                onClick={() => setLanguage("fr")}
-                className={`px-5 py-2 text-sm font-medium rounded-full transition-all ${
-                  language === "fr" ? "bg-primary text-primary-foreground" : "bg-card text-foreground border border-border"
+                onClick={() => { setLanguage("fr"); setIsMobileMenuOpen(false); }}
+                className={`px-4 py-2 text-sm font-medium rounded-full ${
+                  language === "fr" ? "bg-primary text-white" : "bg-secondary text-foreground"
                 }`}
               >
                 Francais
               </button>
               <button
-                onClick={() => setLanguage("en")}
-                className={`px-5 py-2 text-sm font-medium rounded-full transition-all ${
-                  language === "en" ? "bg-primary text-primary-foreground" : "bg-card text-foreground border border-border"
+                onClick={() => { setLanguage("en"); setIsMobileMenuOpen(false); }}
+                className={`px-4 py-2 text-sm font-medium rounded-full ${
+                  language === "en" ? "bg-primary text-white" : "bg-secondary text-foreground"
                 }`}
               >
                 English
               </button>
             </div>
-
-            {/* Mobile Book Button */}
-            <button
-              onClick={handleBookNow}
-              className="w-full py-3 btn-gold text-center mt-4"
-            >
-              {language === "fr" ? "Reserver" : "Book Now"}
-            </button>
           </div>
         </div>
       )}
