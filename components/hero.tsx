@@ -36,21 +36,6 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 py-32 text-center">
-        {/* Logo with glow */}
-        <div className="flex justify-center mb-10 animate-fade-in-up">
-          <div className="relative">
-            <div className="absolute inset-0 blur-2xl bg-primary/20 rounded-full scale-150" />
-            <Image
-              src="/logo.jpeg"
-              alt="Atlas Excursion Tours"
-              width={280}
-              height={140}
-              className="relative h-32 md:h-40 w-auto"
-              priority
-            />
-          </div>
-        </div>
-
         {/* Title */}
         <div className="max-w-4xl mx-auto mb-8 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium leading-tight mb-6">

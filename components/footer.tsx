@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Instagram, Phone, MapPin, Mail } from "lucide-react"
+import { Instagram, Phone, MapPin } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 export function Footer() {
@@ -105,10 +105,6 @@ export function Footer() {
               <li className="flex items-center gap-3 text-foreground/60 text-sm">
                 <Phone className="w-5 h-5 text-primary flex-shrink-0" />
                 <span>+212 657 193 326</span>
-              </li>
-              <li className="flex items-center gap-3 text-foreground/60 text-sm">
-                <Mail className="w-5 h-5 text-primary flex-shrink-0" />
-                <span>contact@atlasexcursion.com</span>
               </li>
             </ul>
           </div>

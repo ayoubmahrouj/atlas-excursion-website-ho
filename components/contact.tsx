@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { Phone, MapPin, Clock, MessageCircle, Instagram, Mail } from "lucide-react"
+import { Phone, MapPin, Clock, MessageCircle, Instagram } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 const WHATSAPP_NUMBER = "212657193326"
@@ -67,16 +67,6 @@ export function Contact() {
                 <div>
                   <div className="text-sm text-foreground/50">WhatsApp / {language === "fr" ? "Telephone" : "Phone"}</div>
                   <div className="font-medium text-foreground">+212 657 193 326</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 p-5 bg-background/50 rounded-2xl border border-border/30">
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <div className="text-sm text-foreground/50">Email</div>
-                  <div className="font-medium text-foreground">contact@atlasexcursion.com</div>
                 </div>
               </div>
 
