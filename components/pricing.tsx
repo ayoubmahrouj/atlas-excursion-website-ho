@@ -114,20 +114,14 @@ export function Pricing() {
                   ))}
                 </div>
 
-                {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row gap-3 mt-6 justify-end">
-                  <button
-                    onClick={() => handleWhatsApp(category.title)}
-                    className="px-6 py-3 border-2 border-[#E67E22] text-[#E67E22] font-medium rounded-full hover:bg-[#E67E22] hover:text-white transition-all text-sm"
-                  >
-                    {language === "fr" ? "RESERVER" : "BOOK"}
-                  </button>
+                {/* CTA Button */}
+                <div className="flex justify-end mt-6">
                   <button
                     onClick={() => handleWhatsApp(category.title)}
                     className="px-6 py-3 bg-[#25D366] text-white font-medium rounded-full flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-all text-sm"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    WhatsApp
+                    {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
                   </button>
                 </div>
               </div>
