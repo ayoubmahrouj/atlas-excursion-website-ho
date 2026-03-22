@@ -67,6 +67,10 @@ const translations = {
     "excursion.palmeraie.desc": "Balade en quad ou a dos de chameau dans la palmeraie legendaire de Marrakech.",
     "excursion.palmeraie.whatsapp": "Bonjour, je souhaite reserver l'excursion La Palmeraie avec Atlas Excursion Tours.",
 
+    "excursion.ouirgane.name": "Vallee d'Ouirgane",
+    "excursion.ouirgane.desc": "Echappee nature dans la vallee d'Ouirgane. Lac pittoresque, randonnee VTT, dejeuner berbere traditionnel et paysages de montagne a couper le souffle.",
+    "excursion.ouirgane.whatsapp": "Bonjour, je souhaite reserver l'excursion Vallee d'Ouirgane avec Atlas Excursion Tours.",
+
     // Transport
     "transport.title": "Transport VIP",
     "transport.subtitle": "Transport privé haut de gamme avec chauffeur professionnel",
@@ -170,6 +174,10 @@ const translations = {
     "excursion.palmeraie.name": "La Palmeraie",
     "excursion.palmeraie.desc": "Quad or camel ride through the legendary palm grove of Marrakech.",
     "excursion.palmeraie.whatsapp": "Hello, I would like to book La Palmeraie excursion with Atlas Excursion Tours.",
+
+    "excursion.ouirgane.name": "Ouirgane Valley",
+    "excursion.ouirgane.desc": "Nature escape in the Ouirgane valley. Picturesque lake, mountain biking, traditional Berber lunch and breathtaking mountain scenery.",
+    "excursion.ouirgane.whatsapp": "Hello, I would like to book the Ouirgane Valley excursion with Atlas Excursion Tours.",
 
     // Transport
     "transport.title": "VIP Transport",

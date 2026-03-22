@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useState } from "react"
-import { MessageCircle, Clock, MapPin, Star, ChevronLeft, ChevronRight } from "lucide-react"
+import { MessageCircle, Star, ChevronLeft, ChevronRight } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 const WHATSAPP_NUMBER = "212657193326"
@@ -107,6 +107,20 @@ const excursions = [
     price: "120" 
   },
   { id: "palmeraie", images: ["/excursions/palmeraie.jpg"], duration: "2h", price: "40" },
+  { 
+    id: "ouirgane", 
+    images: [
+      "/excursions/ouirgane-1.jpg",
+      "/excursions/ouirgane-2.jpg",
+      "/excursions/ouirgane-3.jpg",
+      "/excursions/ouirgane-4.jpg",
+      "/excursions/ouirgane-5.jpg",
+      "/excursions/ouirgane-6.jpg",
+      "/excursions/ouirgane-7.jpg",
+    ], 
+    duration: "5h", 
+    price: "55" 
+  },
 ]
 
 function ImageGallery({ images, alt }: { images: string[], alt: string }) {
@@ -225,21 +239,11 @@ export function Excursions() {
                   {t(`excursion.${excursion.id}.name`)}
                 </h3>
                 
-                {/* Rating & Meta */}
-                <div className="flex flex-wrap items-center gap-4 mb-5">
-                  <div className="flex items-center gap-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 fill-primary text-primary" />
-                    ))}
-                  </div>
-                  <span className="flex items-center gap-2 text-muted-foreground">
-                    <Clock className="w-5 h-5" />
-                    {excursion.duration}
-                  </span>
-                  <span className="flex items-center gap-2 text-muted-foreground">
-                    <MapPin className="w-5 h-5" />
-                    Marrakech
-                  </span>
+                {/* Rating */}
+                <div className="flex items-center gap-1 mb-5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-primary text-primary" />
+                  ))}
                 </div>
                 
                 {/* Description */}

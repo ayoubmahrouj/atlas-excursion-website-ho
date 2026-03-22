@@ -78,7 +78,7 @@ export function Pricing() {
           {pricingCategories.map((category, index) => (
             <div
               key={index}
-              className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
+              className="bg-[#0A0A0A] rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-white/10"
             >
               {/* Card Header */}
               <div className={`${category.color} p-6 text-white`}>
@@ -95,9 +95,9 @@ export function Pricing() {
               {/* Services Table */}
               <div className="p-6">
                 {/* Table Header */}
-                <div className="flex justify-between items-center pb-4 mb-4 border-b-2 border-border">
-                  <span className="font-bold text-foreground">Service</span>
-                  <span className="font-bold text-foreground">1-7 PAX</span>
+                <div className="flex justify-between items-center pb-4 mb-4 border-b-2 border-white/20">
+                  <span className="font-bold text-white">Service</span>
+                  <span className="font-bold text-white">1-7 PAX</span>
                 </div>
                 
                 {/* Table Rows */}
@@ -105,10 +105,10 @@ export function Pricing() {
                   {category.services.map((service, idx) => (
                     <div 
                       key={idx}
-                      className="flex justify-between items-center py-2 border-b border-border/50 last:border-b-0"
+                      className="flex justify-between items-center py-2 border-b border-white/10 last:border-b-0"
                     >
-                      <span className="text-muted-foreground">{service.name}</span>
-                      <span className="font-bold text-foreground">{service.price}€</span>
+                      <span className="text-white/70">{service.name}</span>
+                      <span className="font-bold text-primary">{service.price}€</span>
                     </div>
                   ))}
                 </div>
