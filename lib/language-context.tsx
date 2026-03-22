@@ -63,10 +63,6 @@ const translations = {
     "excursion.ouarzazate.desc": "Decouvrez la porte du desert et le celebre ksar d'Ait Ben Haddou classe au patrimoine mondial de l'UNESCO. Decor de nombreux films hollywoodiens.",
     "excursion.ouarzazate.whatsapp": "Bonjour, je souhaite reserver l'excursion Ouarzazate & Ait Ben Haddou avec Atlas Excursion Tours.",
 
-    "excursion.balloon.name": "Vol en Montgolfière",
-    "excursion.balloon.desc": "Survolez Marrakech et ses environs au lever du soleil pour une expérience inoubliable.",
-    "excursion.balloon.whatsapp": "Bonjour, je souhaite réserver le Vol en Montgolfière avec Atlas Excursion Tours.",
-
     "excursion.palmeraie.name": "La Palmeraie",
     "excursion.palmeraie.desc": "Balade en quad ou a dos de chameau dans la palmeraie legendaire de Marrakech.",
     "excursion.palmeraie.whatsapp": "Bonjour, je souhaite reserver l'excursion La Palmeraie avec Atlas Excursion Tours.",
@@ -170,10 +166,6 @@ const translations = {
     "excursion.ouarzazate.name": "Ouarzazate & Ait Ben Haddou",
     "excursion.ouarzazate.desc": "Discover the gateway to the desert and the famous Ait Ben Haddou ksar, a UNESCO World Heritage site. Filming location for many Hollywood movies.",
     "excursion.ouarzazate.whatsapp": "Hello, I would like to book the Ouarzazate & Ait Ben Haddou excursion with Atlas Excursion Tours.",
-
-    "excursion.balloon.name": "Hot Air Balloon",
-    "excursion.balloon.desc": "Fly over Marrakech and its surroundings at sunrise for an unforgettable experience.",
-    "excursion.balloon.whatsapp": "Hello, I would like to book the Hot Air Balloon experience with Atlas Excursion Tours.",
 
     "excursion.palmeraie.name": "La Palmeraie",
     "excursion.palmeraie.desc": "Quad or camel ride through the legendary palm grove of Marrakech.",

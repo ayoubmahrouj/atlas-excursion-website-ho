@@ -106,7 +106,6 @@ const excursions = [
     duration: "12h", 
     price: "120" 
   },
-  { id: "balloon", images: ["/excursions/balloon.jpg"], duration: "3h", price: "180" },
   { id: "palmeraie", images: ["/excursions/palmeraie.jpg"], duration: "2h", price: "40" },
 ]
 
