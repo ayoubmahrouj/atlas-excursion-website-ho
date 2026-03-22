@@ -61,7 +61,19 @@ const excursions = [
     duration: "10h", 
     price: "100" 
   },
-  { id: "atlas", images: ["/excursions/atlas.jpg"], duration: "7h", price: "60" },
+  { 
+    id: "imlil", 
+    images: [
+      "/excursions/imlil-1.jpg",
+      "/excursions/imlil-2.jpg",
+      "/excursions/imlil-3.jpg",
+      "/excursions/imlil-4.jpg",
+      "/excursions/imlil-5.jpg",
+      "/excursions/imlil-6.jpg",
+    ], 
+    duration: "6h", 
+    price: "55" 
+  },
   { 
     id: "merzouga", 
     images: [

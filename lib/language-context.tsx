@@ -51,9 +51,9 @@ const translations = {
     "excursion.essaouira.desc": "Ville côtière historique avec ses remparts, sa médina et son port de pêche pittoresque.",
     "excursion.essaouira.whatsapp": "Bonjour, je souhaite réserver l'excursion Essaouira avec Atlas Excursion Tours.",
 
-    "excursion.atlas.name": "Haut Atlas & Imlil",
-    "excursion.atlas.desc": "Randonnée dans les montagnes de l'Atlas avec vues panoramiques et villages traditionnels.",
-    "excursion.atlas.whatsapp": "Bonjour, je souhaite réserver l'excursion Haut Atlas & Imlil avec Atlas Excursion Tours.",
+    "excursion.imlil.name": "Vallee d'Imlil",
+    "excursion.imlil.desc": "Randonnee au coeur du Haut Atlas. Villages berberes authentiques, terrasses verdoyantes et vues spectaculaires sur le Toubkal.",
+    "excursion.imlil.whatsapp": "Bonjour, je souhaite reserver l'excursion Vallee d'Imlil avec Atlas Excursion Tours.",
 
     "excursion.merzouga.name": "Desert de Merzouga",
     "excursion.merzouga.desc": "Aventure epique dans les dunes de l'Erg Chebbi. Balade a dos de chameau, bivouac sous les etoiles et lever de soleil magique.",
@@ -155,9 +155,9 @@ const translations = {
     "excursion.essaouira.desc": "Historic coastal town with its ramparts, medina and picturesque fishing port.",
     "excursion.essaouira.whatsapp": "Hello, I would like to book the Essaouira excursion with Atlas Excursion Tours.",
 
-    "excursion.atlas.name": "High Atlas & Imlil",
-    "excursion.atlas.desc": "Hiking in the Atlas Mountains with panoramic views and traditional villages.",
-    "excursion.atlas.whatsapp": "Hello, I would like to book the High Atlas & Imlil excursion with Atlas Excursion Tours.",
+    "excursion.imlil.name": "Imlil Valley",
+    "excursion.imlil.desc": "Hiking in the heart of the High Atlas. Authentic Berber villages, green terraces and spectacular views of Mount Toubkal.",
+    "excursion.imlil.whatsapp": "Hello, I would like to book the Imlil Valley excursion with Atlas Excursion Tours.",
 
     "excursion.merzouga.name": "Merzouga Desert",
     "excursion.merzouga.desc": "Epic adventure in the Erg Chebbi dunes. Camel ride, bivouac under the stars and magical sunrise.",
