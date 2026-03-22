@@ -1,12 +1,27 @@
 "use client"
 
-import { MessageCircle, Star } from "lucide-react"
+import { MessageCircle, Star, ChevronDown, ChevronUp } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
+import { useState } from "react"
 
 const WHATSAPP_NUMBER = "212657193326"
 
+interface ExcursionItem {
+  name: string
+  price: string
+  description?: string
+  options?: { name: string; price: string }[]
+}
+
 export function Pricing() {
   const { language } = useLanguage()
+  const [expandedItems, setExpandedItems] = useState<string[]>([])
+
+  const toggleExpand = (name: string) => {
+    setExpandedItems(prev => 
+      prev.includes(name) ? prev.filter(i => i !== name) : [...prev, name]
+    )
+  }
 
   const handleWhatsApp = (service: string) => {
     const message = language === "fr" 
@@ -15,45 +30,95 @@ export function Pricing() {
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank")
   }
 
-  const pricingCategories = [
+  const excursions: ExcursionItem[] = [
     {
-      title: language === "fr" ? "Transferts Aeroport & Ville" : "Airport & City Transfers",
-      color: "bg-blue-500",
-      startPrice: "10",
-      services: [
-        { name: language === "fr" ? "Aeroport / Medina ou Gueliz" : "Airport / Medina or Gueliz", price: "10" },
-        { name: "Marrakech - Casablanca", price: "140" },
-        { name: "Agafay Transfer", price: "50" },
-        { name: language === "fr" ? "Agafay Soiree" : "Agafay Evening", price: "70" },
-      ],
+      name: "Essaouira",
+      price: "130",
+      description: language === "fr" 
+        ? "Depart 8h - Retour 19h. Dejeuner au choix et a la charge du client."
+        : "Departure 8am - Return 7pm. Lunch at client's choice and expense."
     },
     {
-      title: language === "fr" ? "Transferts Regionaux" : "Regional Transfers",
-      color: "bg-green-500",
-      startPrice: "130",
-      services: [
-        { name: language === "fr" ? "3 Vallees" : "3 Valleys", price: "150" },
-        { name: "Essaouira", price: "130" },
-        { name: "Ouarzazate", price: "130" },
-        { name: "Agadir", price: "150" },
-        { name: "Rabat", price: "190" },
-      ],
+      name: language === "fr" ? "Cascades d'Ouzoud" : "Ouzoud Waterfalls",
+      price: "130",
+      description: language === "fr"
+        ? "Depart 8h - Retour 19h. Dejeuner au choix et a la charge du client."
+        : "Departure 8am - Return 7pm. Lunch at client's choice and expense."
     },
     {
-      title: language === "fr" ? "Excursions & Tours" : "Excursions & Tours",
-      color: "bg-primary",
-      startPrice: "50",
-      services: [
-        { name: "La Palmeraie", price: "50" },
-        { name: "Agafay", price: "75" },
-        { name: "Ouzoud", price: "75" },
-        { name: "Imlil", price: "85" },
-        { name: "Ouirgane", price: "85" },
-        { name: "Ouarzazate", price: "120" },
-        { name: "Essaouira", price: "130" },
-        { name: language === "fr" ? "Ourika (3 Vallees)" : "Ourika (3 Valleys)", price: "150" },
-        { name: "Merzouga", price: "180" },
-      ],
+      name: language === "fr" ? "Vallee de l'Ourika" : "Ourika Valley",
+      price: "80",
+      description: language === "fr"
+        ? "Depart 9h - Retour 17h. Dejeuner au choix et a la charge du client."
+        : "Departure 9am - Return 5pm. Lunch at client's choice and expense."
+    },
+    {
+      name: language === "fr" ? "Vallee d'Imlil" : "Imlil Valley",
+      price: "85",
+      description: language === "fr"
+        ? "Depart 9h - Retour 17h"
+        : "Departure 9am - Return 5pm",
+      options: [
+        { name: language === "fr" ? "Guide pour les cascades (jusqu'a 4 pers)" : "Guide to waterfalls (up to 4 pax)", price: "+30" },
+        { name: language === "fr" ? "Dejeuner berbere / personne" : "Berber lunch / person", price: "+20" },
+      ]
+    },
+    {
+      name: language === "fr" ? "Lac de Lalla Takerkoust" : "Lalla Takerkoust Lake",
+      price: "85",
+      description: language === "fr"
+        ? "Depart 9h - Retour 17h. Dejeuner au choix et a la charge du client."
+        : "Departure 9am - Return 5pm. Lunch at client's choice and expense.",
+      options: [
+        { name: language === "fr" ? "Quad / personne / 2h" : "Quad / person / 2h", price: "+45" },
+      ]
+    },
+    {
+      name: language === "fr" ? "Les 3 Vallees" : "The 3 Valleys",
+      price: "150",
+      description: language === "fr"
+        ? "Depart 9h - Retour 18h. Ourika - Asni - Moulay Brahim - Plateau de Kik - Lac Lalla Takerkoust"
+        : "Departure 9am - Return 6pm. Ourika - Asni - Moulay Brahim - Kik Plateau - Lalla Takerkoust Lake"
+    },
+    {
+      name: language === "fr" ? "Desert d'Agafay AR" : "Agafay Desert Round Trip",
+      price: "75",
+      description: language === "fr"
+        ? "Horaires en fonction des activites"
+        : "Schedule depends on activities",
+      options: [
+        { name: language === "fr" ? "Chameau / personne" : "Camel / person", price: "+20" },
+        { name: language === "fr" ? "Quad simple 1h" : "Single Quad 1h", price: "+35" },
+        { name: language === "fr" ? "Quad Double 1h" : "Double Quad 1h", price: "+45" },
+        { name: language === "fr" ? "Quad simple 2h" : "Single Quad 2h", price: "+45" },
+        { name: language === "fr" ? "Quad Double 2h" : "Double Quad 2h", price: "+55" },
+        { name: language === "fr" ? "Buggy / 2 personnes" : "Buggy / 2 persons", price: "+100" },
+        { name: language === "fr" ? "Dejeuner / personne" : "Lunch / person", price: "+25" },
+        { name: language === "fr" ? "Diner / personne" : "Dinner / person", price: "+30" },
+      ]
+    },
+    {
+      name: "La Palmeraie AR",
+      price: "50",
+      options: [
+        { name: language === "fr" ? "Chameau / personne" : "Camel / person", price: "+20" },
+        { name: language === "fr" ? "Quad / personne 1h" : "Quad / person 1h", price: "+45" },
+      ]
+    },
+    {
+      name: language === "fr" ? "Spectacle Chez Ali" : "Chez Ali Show",
+      price: "50",
+      options: [
+        { name: language === "fr" ? "Menu Tagine / personne" : "Tagine Menu / person", price: "+40" },
+        { name: language === "fr" ? "Menu Mechoui / personne" : "Mechoui Menu / person", price: "+50" },
+      ]
+    },
+    {
+      name: language === "fr" ? "Montgolfiere / personne" : "Hot Air Balloon / person",
+      price: "205",
+      description: language === "fr"
+        ? "Depart 6h - Retour 12h. Inclus: Vol + Transfert AR + Petits-dejeuners a 7h et 11h + Chameau"
+        : "Departure 6am - Return 12pm. Includes: Flight + Round Trip Transfer + Breakfasts at 7am & 11am + Camel"
     },
   ]
 
@@ -63,69 +128,80 @@ export function Pricing() {
         {/* Section Header */}
         <div className="bg-[#0A0A0A] rounded-3xl p-10 md:p-16 text-center mb-14">
           <div className="inline-block bg-primary/20 text-primary text-xs font-bold tracking-wider px-5 py-2 rounded-full mb-5 uppercase">
-            {language === "fr" ? "Nos Tarifs" : "Our Rates"}
+            {language === "fr" ? "Excursions Privees" : "Private Excursions"}
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-bold text-white mb-4">
             {language === "fr" ? "Nos Tarifs Detailles" : "Our Detailed Rates"}
           </h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto">
             {language === "fr" 
-              ? "Des offres transparentes adaptees a la taille de votre groupe"
-              : "Transparent offers adapted to your group size"}
+              ? "Transfert jusqu'a 4 personnes inclus. A regler en especes."
+              : "Transfer for up to 4 persons included. Payable in cash."}
           </p>
         </div>
 
-        {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {pricingCategories.map((category, index) => (
-            <div
-              key={index}
-              className="bg-[#0A0A0A] rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-white/10"
-            >
-              {/* Card Header */}
-              <div className={`${category.color} p-6 text-white`}>
-                <div className="flex items-center gap-2 mb-3">
-                  <Star className="w-5 h-5 fill-white/30" />
-                  <h3 className="font-display text-xl font-bold">{category.title}</h3>
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-sm opacity-80">{language === "fr" ? "A partir de" : "From"}</span>
-                  <span className="text-4xl font-bold">{category.startPrice}€</span>
-                </div>
-              </div>
+        {/* Pricing Table */}
+        <div className="max-w-4xl mx-auto bg-[#0A0A0A] rounded-3xl overflow-hidden border border-white/10">
+          {/* Table Header */}
+          <div className="bg-primary p-6 flex justify-between items-center">
+            <h3 className="font-display text-xl font-bold text-white">
+              {language === "fr" ? "Excursions Privees" : "Private Excursions"}
+            </h3>
+            <span className="text-white/80 text-sm">
+              {language === "fr" ? "Jusqu'a 4 pers" : "Up to 4 pax"}
+            </span>
+          </div>
 
-              {/* Services Table */}
-              <div className="p-6">
-                {/* Table Header */}
-                <div className="flex justify-between items-center pb-4 mb-4 border-b-2 border-white/20">
-                  <span className="font-bold text-white">Service</span>
-                  <span className="font-bold text-white">1-7 PAX</span>
-                </div>
-                
-                {/* Table Rows */}
-                <div className="space-y-4">
-                  {category.services.map((service, idx) => (
-                    <div 
-                      key={idx}
-                      className="flex justify-between items-center py-2 border-b border-white/10 last:border-b-0"
-                    >
-                      <span className="text-white/70">{service.name}</span>
-                      <span className="font-bold text-primary">{service.price}€</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* CTA Button */}
-                <button
-                  onClick={() => handleWhatsApp(category.title)}
-                  className="w-full mt-8 px-6 py-4 bg-[#25D366] text-white font-semibold rounded-full flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-md"
+          {/* Excursion Rows */}
+          <div className="divide-y divide-white/10">
+            {excursions.map((excursion, idx) => (
+              <div key={idx} className="p-5">
+                {/* Main Row */}
+                <div 
+                  className={`flex justify-between items-start ${excursion.options ? 'cursor-pointer' : ''}`}
+                  onClick={() => excursion.options && toggleExpand(excursion.name)}
                 >
-                  <MessageCircle className="w-5 h-5" />
-                  {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
-                </button>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2">
+                      <h4 className="text-white font-semibold text-lg">{excursion.name}</h4>
+                      {excursion.options && (
+                        expandedItems.includes(excursion.name) 
+                          ? <ChevronUp className="w-4 h-4 text-primary" />
+                          : <ChevronDown className="w-4 h-4 text-primary" />
+                      )}
+                    </div>
+                    {excursion.description && (
+                      <p className="text-white/50 text-sm mt-1">{excursion.description}</p>
+                    )}
+                  </div>
+                  <span className="text-primary font-bold text-xl ml-4">{excursion.price}€</span>
+                </div>
+
+                {/* Options (expandable) */}
+                {excursion.options && expandedItems.includes(excursion.name) && (
+                  <div className="mt-4 ml-4 space-y-2 border-l-2 border-primary/30 pl-4">
+                    {excursion.options.map((option, optIdx) => (
+                      <div key={optIdx} className="flex justify-between items-center">
+                        <span className="text-white/60 text-sm">{option.name}</span>
+                        <span className="text-primary/80 font-medium">{option.price}€</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* CTA Button */}
+          <div className="p-6 border-t border-white/10">
+            <button
+              onClick={() => handleWhatsApp(language === "fr" ? "une excursion" : "an excursion")}
+              className="w-full px-6 py-4 bg-[#25D366] text-white font-semibold rounded-full flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-md"
+            >
+              <MessageCircle className="w-5 h-5" />
+              {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
+            </button>
+          </div>
         </div>
       </div>
     </section>

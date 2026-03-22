@@ -9,15 +9,27 @@ const WHATSAPP_NUMBER = "212657193326"
 
 const excursions = [
   { 
-    id: "agafay", 
+    id: "essaouira", 
     images: [
-      "/excursions/agafay-5.jpg",
-      "/excursions/agafay-1.jpg", 
-      "/excursions/agafay-2.jpg",
-      "/excursions/agafay-3.jpg",
-      "/excursions/agafay-4.jpg",
-    ],
-    price: "75" 
+      "/excursions/essaouira-1.jpg",
+      "/excursions/essaouira-2.jpg",
+      "/excursions/essaouira-3.jpg",
+      "/excursions/essaouira-4.jpg",
+      "/excursions/essaouira-5.jpg",
+    ], 
+    price: "130" 
+  },
+  { 
+    id: "ouzoud", 
+    images: [
+      "/excursions/ouzoud-1.jpg",
+      "/excursions/ouzoud-2.jpg",
+      "/excursions/ouzoud-3.jpg",
+      "/excursions/ouzoud-4.jpg",
+      "/excursions/ouzoud-5.jpg",
+      "/excursions/ouzoud-6.jpg",
+    ], 
+    price: "130" 
   },
   { 
     id: "ourika", 
@@ -32,30 +44,7 @@ const excursions = [
       "/excursions/ourika-8.jpg",
       "/excursions/ourika-9.jpg",
     ], 
-    price: "150" 
-  },
-  { 
-    id: "ouzoud", 
-    images: [
-      "/excursions/ouzoud-1.jpg",
-      "/excursions/ouzoud-2.jpg",
-      "/excursions/ouzoud-3.jpg",
-      "/excursions/ouzoud-4.jpg",
-      "/excursions/ouzoud-5.jpg",
-      "/excursions/ouzoud-6.jpg",
-    ], 
-    price: "75" 
-  },
-  { 
-    id: "essaouira", 
-    images: [
-      "/excursions/essaouira-1.jpg",
-      "/excursions/essaouira-2.jpg",
-      "/excursions/essaouira-3.jpg",
-      "/excursions/essaouira-4.jpg",
-      "/excursions/essaouira-5.jpg",
-    ], 
-    price: "130" 
+    price: "80" 
   },
   { 
     id: "imlil", 
@@ -68,6 +57,47 @@ const excursions = [
       "/excursions/imlil-6.jpg",
     ], 
     price: "85" 
+  },
+  { 
+    id: "takerkoust", 
+    images: [
+      "/excursions/ouirgane-3.jpg",
+      "/excursions/ouirgane-2.jpg",
+    ], 
+    price: "85" 
+  },
+  { 
+    id: "3vallees", 
+    images: [
+      "/excursions/ourika-1.jpg",
+      "/excursions/ouirgane-3.jpg",
+      "/excursions/imlil-3.jpg",
+    ], 
+    price: "150" 
+  },
+  { 
+    id: "agafay", 
+    images: [
+      "/excursions/agafay-5.jpg",
+      "/excursions/agafay-1.jpg", 
+      "/excursions/agafay-2.jpg",
+      "/excursions/agafay-3.jpg",
+      "/excursions/agafay-4.jpg",
+    ],
+    price: "75" 
+  },
+  { id: "palmeraie", images: ["/excursions/palmeraie.jpg"], price: "50" },
+  { 
+    id: "ouarzazate", 
+    images: [
+      "/excursions/ouarzazate-5.jpg",
+      "/excursions/ouarzazate-1.jpg",
+      "/excursions/ouarzazate-2.jpg",
+      "/excursions/ouarzazate-3.jpg",
+      "/excursions/ouarzazate-4.jpg",
+      "/excursions/ouarzazate-6.jpg",
+    ], 
+    price: "120" 
   },
   { 
     id: "merzouga", 
@@ -86,32 +116,6 @@ const excursions = [
       "/excursions/merzouga-12.jpg",
     ], 
     price: "180" 
-  },
-  { 
-    id: "ouarzazate", 
-    images: [
-      "/excursions/ouarzazate-5.jpg",
-      "/excursions/ouarzazate-1.jpg",
-      "/excursions/ouarzazate-2.jpg",
-      "/excursions/ouarzazate-3.jpg",
-      "/excursions/ouarzazate-4.jpg",
-      "/excursions/ouarzazate-6.jpg",
-    ], 
-    price: "120" 
-  },
-  { id: "palmeraie", images: ["/excursions/palmeraie.jpg"], price: "50" },
-  { 
-    id: "ouirgane", 
-    images: [
-      "/excursions/ouirgane-1.jpg",
-      "/excursions/ouirgane-2.jpg",
-      "/excursions/ouirgane-3.jpg",
-      "/excursions/ouirgane-4.jpg",
-      "/excursions/ouirgane-5.jpg",
-      "/excursions/ouirgane-6.jpg",
-      "/excursions/ouirgane-7.jpg",
-    ], 
-    price: "85" 
   },
 ]
 

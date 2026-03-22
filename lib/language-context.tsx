@@ -55,6 +55,14 @@ const translations = {
     "excursion.imlil.desc": "Randonnee au coeur du Haut Atlas. Villages berberes authentiques, terrasses verdoyantes et vues spectaculaires sur le Toubkal.",
     "excursion.imlil.whatsapp": "Bonjour, je souhaite reserver l'excursion Vallee d'Imlil avec Atlas Excursion Tours.",
 
+    "excursion.takerkoust.name": "Lac de Lalla Takerkoust",
+    "excursion.takerkoust.desc": "Echappee vers le lac pittoresque de Lalla Takerkoust. Quad, balade a dos de chameau et dejeuner avec vue sur les montagnes.",
+    "excursion.takerkoust.whatsapp": "Bonjour, je souhaite reserver l'excursion Lac de Lalla Takerkoust avec Atlas Excursion Tours.",
+
+    "excursion.3vallees.name": "Les 3 Vallees",
+    "excursion.3vallees.desc": "Circuit complet: Ourika - Asni - Moulay Brahim - Plateau de Kik - Lac Lalla Takerkoust. Une journee de decouverte inoubliable.",
+    "excursion.3vallees.whatsapp": "Bonjour, je souhaite reserver l'excursion Les 3 Vallees avec Atlas Excursion Tours.",
+
     "excursion.merzouga.name": "Desert de Merzouga",
     "excursion.merzouga.desc": "Aventure epique dans les dunes de l'Erg Chebbi. Balade a dos de chameau, bivouac sous les etoiles et lever de soleil magique.",
     "excursion.merzouga.whatsapp": "Bonjour, je souhaite reserver l'excursion Desert de Merzouga avec Atlas Excursion Tours.",
@@ -162,6 +170,14 @@ const translations = {
     "excursion.imlil.name": "Imlil Valley",
     "excursion.imlil.desc": "Hiking in the heart of the High Atlas. Authentic Berber villages, green terraces and spectacular views of Mount Toubkal.",
     "excursion.imlil.whatsapp": "Hello, I would like to book the Imlil Valley excursion with Atlas Excursion Tours.",
+
+    "excursion.takerkoust.name": "Lalla Takerkoust Lake",
+    "excursion.takerkoust.desc": "Escape to the picturesque Lalla Takerkoust lake. Quad biking, camel ride and lunch with mountain views.",
+    "excursion.takerkoust.whatsapp": "Hello, I would like to book the Lalla Takerkoust Lake excursion with Atlas Excursion Tours.",
+
+    "excursion.3vallees.name": "The 3 Valleys",
+    "excursion.3vallees.desc": "Complete circuit: Ourika - Asni - Moulay Brahim - Kik Plateau - Lalla Takerkoust Lake. An unforgettable day of discovery.",
+    "excursion.3vallees.whatsapp": "Hello, I would like to book The 3 Valleys excursion with Atlas Excursion Tours.",
 
     "excursion.merzouga.name": "Merzouga Desert",
     "excursion.merzouga.desc": "Epic adventure in the Erg Chebbi dunes. Camel ride, bivouac under the stars and magical sunrise.",
