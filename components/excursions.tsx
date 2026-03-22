@@ -36,7 +36,19 @@ const excursions = [
     duration: "5h", 
     price: "50" 
   },
-  { id: "ouzoud", images: ["/excursions/ouzoud.jpg"], duration: "8h", price: "75" },
+  { 
+    id: "ouzoud", 
+    images: [
+      "/excursions/ouzoud-1.jpg",
+      "/excursions/ouzoud-2.jpg",
+      "/excursions/ouzoud-3.jpg",
+      "/excursions/ouzoud-4.jpg",
+      "/excursions/ouzoud-5.jpg",
+      "/excursions/ouzoud-6.jpg",
+    ], 
+    duration: "8h", 
+    price: "75" 
+  },
   { id: "essaouira", images: ["/excursions/essaouira.jpg"], duration: "10h", price: "100" },
   { id: "atlas", images: ["/excursions/atlas.jpg"], duration: "7h", price: "60" },
   { id: "ouarzazate", images: ["/excursions/ouarzazate.jpg"], duration: "12h", price: "120" },
