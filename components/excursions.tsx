@@ -7,7 +7,7 @@ import { useLanguage } from "@/lib/language-context"
 const WHATSAPP_NUMBER = "212657193326"
 
 const excursions = [
-  { id: "agafay", image: "/excursions/agafay.jpg", duration: "6h", price: "65" },
+  { id: "agafay", image: "/excursions/agafay-5.jpg", duration: "6h", price: "65" },
   { id: "ourika", image: "/excursions/ourika.jpg", duration: "5h", price: "50" },
   { id: "ouzoud", image: "/excursions/ouzoud.jpg", duration: "8h", price: "75" },
   { id: "essaouira", image: "/excursions/essaouira.jpg", duration: "10h", price: "100" },
