@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useState } from "react"
-import { MessageCircle, Star, ChevronLeft, ChevronRight } from "lucide-react"
+import { MessageCircle, Star } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 const WHATSAPP_NUMBER = "212657193326"
@@ -127,62 +127,53 @@ const excursions = [
 function ImageGallery({ images, alt }: { images: string[], alt: string }) {
   const [currentIndex, setCurrentIndex] = useState(0)
 
-  const nextImage = () => {
-    setCurrentIndex((prev) => (prev + 1) % images.length)
-  }
-
-  const prevImage = () => {
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)
-  }
-
   return (
-    <div className="relative w-full h-full group">
-      <Image
-        src={images[currentIndex]}
-        alt={alt}
-        fill
-        className="object-cover transition-opacity duration-300"
-      />
-      
-      {images.length > 1 && (
-        <>
-          {/* Navigation Arrows */}
-          <button
-            onClick={prevImage}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-            aria-label="Previous image"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-          <button
-            onClick={nextImage}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-            aria-label="Next image"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-
-          {/* Dots Indicator */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-            {images.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`w-2.5 h-2.5 rounded-full transition-all ${
-                  index === currentIndex 
-                    ? 'bg-white w-6' 
-                    : 'bg-white/50 hover:bg-white/80'
-                }`}
-                aria-label={`Go to image ${index + 1}`}
-              />
-            ))}
-          </div>
-
-          {/* Image Counter */}
-          <div className="absolute top-5 right-5 bg-black/50 text-white text-sm px-3 py-1 rounded-full">
+    <div className="flex flex-col gap-3 h-full">
+      {/* Main Image */}
+      <div className="relative flex-1 rounded-2xl overflow-hidden min-h-[250px] md:min-h-[300px]">
+        <Image
+          src={images[currentIndex]}
+          alt={alt}
+          fill
+          className="object-cover transition-opacity duration-300"
+        />
+        
+        {/* Image Counter Badge */}
+        {images.length > 1 && (
+          <div className="absolute bottom-4 right-4 bg-black/60 text-white text-sm px-3 py-1.5 rounded-full font-medium">
             {currentIndex + 1} / {images.length}
           </div>
-        </>
+        )}
+      </div>
+
+      {/* Thumbnails Row */}
+      {images.length > 1 && (
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {images.slice(0, 6).map((img, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`relative w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden flex-shrink-0 transition-all ${
+                index === currentIndex 
+                  ? 'ring-2 ring-primary ring-offset-2' 
+                  : 'opacity-70 hover:opacity-100'
+              }`}
+              aria-label={`View image ${index + 1}`}
+            >
+              <Image
+                src={img}
+                alt={`${alt} thumbnail ${index + 1}`}
+                fill
+                className="object-cover"
+              />
+            </button>
+          ))}
+          {images.length > 6 && (
+            <div className="w-16 h-16 md:w-20 md:h-20 rounded-lg bg-black/50 flex items-center justify-center text-white font-medium flex-shrink-0">
+              +{images.length - 6}
+            </div>
+          )}
+        </div>
       )}
     </div>
   )
@@ -222,20 +213,21 @@ export function Excursions() {
               className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} bg-white rounded-3xl overflow-hidden border border-border shadow-sm hover:shadow-xl transition-all duration-300`}
             >
               {/* Image Gallery */}
-              <div className="relative w-full lg:w-1/2 h-72 md:h-80 lg:h-[400px]">
+              <div className="relative w-full lg:w-1/2 p-4 md:p-5">
                 <ImageGallery 
                   images={excursion.images} 
                   alt={t(`excursion.${excursion.id}.name`)} 
                 />
-                {/* Price Badge */}
-                <div className="absolute top-5 left-5 bg-primary text-white px-4 py-2 rounded-xl shadow-lg z-10">
-                  <span className="text-xs opacity-80 block">{language === "fr" ? "A partir de" : "From"}</span>
-                  <span className="font-bold text-lg">{excursion.price}€</span>
-                </div>
               </div>
 
               {/* Content */}
               <div className="flex-1 p-8 md:p-10 lg:p-12 flex flex-col justify-center">
+                {/* Price Badge */}
+                <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4 w-fit">
+                  <span className="text-sm">{language === "fr" ? "A partir de" : "From"}</span>
+                  <span className="font-bold text-xl">{excursion.price}€</span>
+                </div>
+
                 {/* Title */}
                 <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
                   {t(`excursion.${excursion.id}.name`)}
