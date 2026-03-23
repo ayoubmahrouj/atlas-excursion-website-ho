@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { Phone, MapPin, MessageCircle, Instagram } from "lucide-react"
+import { Phone, MapPin, MessageCircle, Instagram, Mail } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 const WHATSAPP_NUMBER = "212657193326"
@@ -35,7 +35,7 @@ export function Contact() {
         </div>
 
         {/* Contact Cards */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
           {/* WhatsApp */}
           <button
             onClick={handleWhatsApp}
@@ -58,6 +58,18 @@ export function Contact() {
             </div>
             <div className="text-white font-bold text-lg mb-2">{language === "fr" ? "Telephone" : "Phone"}</div>
             <div className="text-white/80">+212 667 102 024</div>
+          </a>
+
+          {/* Email */}
+          <a
+            href="mailto:hichamaittadrart9@gmail.com"
+            className="bg-blue-600 rounded-3xl p-8 text-center hover:brightness-110 transition-all shadow-lg group"
+          >
+            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+              <Mail className="w-8 h-8 text-white" />
+            </div>
+            <div className="text-white font-bold text-lg mb-2">Email</div>
+            <div className="text-white/80 text-sm">hichamaittadrart9@gmail.com</div>
           </a>
 
           {/* Instagram */}

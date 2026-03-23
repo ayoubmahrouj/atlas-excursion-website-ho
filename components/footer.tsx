@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Instagram, Phone, MapPin, MessageCircle } from "lucide-react"
+import { Instagram, Phone, MapPin, MessageCircle, Mail } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 export function Footer() {
@@ -117,6 +117,12 @@ export function Footer() {
                   <Phone className="w-5 h-5 text-primary" />
                 </div>
                 <span>+212 667 102 024</span>
+              </li>
+              <li className="flex items-center gap-4 text-white/50">
+                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-5 h-5 text-primary" />
+                </div>
+                <span className="text-sm">hichamaittadrart9@gmail.com</span>
               </li>
               <li className="flex items-center gap-4 text-white/50">
                 <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
