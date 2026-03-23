@@ -124,13 +124,13 @@ const excursions = [
   },
 ]
 
-function ImageGallery({ images, alt }: { images: string[], alt: string }) {
+function ImageGallery({ images, alt, price, language }: { images: string[], alt: string, price: string, language: string }) {
   const [currentIndex, setCurrentIndex] = useState(0)
 
   return (
     <div className="flex flex-col gap-3 h-full">
       {/* Main Image */}
-      <div className="relative flex-1 rounded-2xl overflow-hidden min-h-[250px] md:min-h-[300px]">
+      <div className="relative flex-1 rounded-2xl overflow-hidden min-h-[280px] md:min-h-[350px]">
         <Image
           src={images[currentIndex]}
           alt={alt}
@@ -138,9 +138,15 @@ function ImageGallery({ images, alt }: { images: string[], alt: string }) {
           className="object-cover transition-opacity duration-300"
         />
         
-        {/* Image Counter Badge */}
+        {/* Price Badge - Top Left */}
+        <div className="absolute top-4 left-4 bg-primary text-white px-4 py-2 rounded-xl shadow-lg">
+          <span className="text-xs opacity-80 block">{language === "fr" ? "A partir de" : "From"}</span>
+          <span className="font-bold text-xl">{price}€</span>
+        </div>
+        
+        {/* Image Counter Badge - Bottom Right */}
         {images.length > 1 && (
-          <div className="absolute bottom-4 right-4 bg-black/60 text-white text-sm px-3 py-1.5 rounded-full font-medium">
+          <div className="absolute bottom-4 right-4 bg-black/70 text-white text-sm px-4 py-2 rounded-full font-medium backdrop-blur-sm">
             {currentIndex + 1} / {images.length}
           </div>
         )}
@@ -148,15 +154,15 @@ function ImageGallery({ images, alt }: { images: string[], alt: string }) {
 
       {/* Thumbnails Row */}
       {images.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {images.slice(0, 6).map((img, index) => (
+        <div className="flex gap-2 overflow-x-auto pb-2">
+          {images.slice(0, 5).map((img, index) => (
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
-              className={`relative w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden flex-shrink-0 transition-all ${
+              className={`relative w-[70px] h-[70px] md:w-[80px] md:h-[80px] rounded-xl overflow-hidden flex-shrink-0 transition-all duration-200 ${
                 index === currentIndex 
-                  ? 'ring-2 ring-primary ring-offset-2' 
-                  : 'opacity-70 hover:opacity-100'
+                  ? 'ring-[3px] ring-primary shadow-lg scale-105' 
+                  : 'opacity-60 hover:opacity-100'
               }`}
               aria-label={`View image ${index + 1}`}
             >
@@ -168,10 +174,13 @@ function ImageGallery({ images, alt }: { images: string[], alt: string }) {
               />
             </button>
           ))}
-          {images.length > 6 && (
-            <div className="w-16 h-16 md:w-20 md:h-20 rounded-lg bg-black/50 flex items-center justify-center text-white font-medium flex-shrink-0">
-              +{images.length - 6}
-            </div>
+          {images.length > 5 && (
+            <button
+              onClick={() => setCurrentIndex(5)}
+              className="w-[70px] h-[70px] md:w-[80px] md:h-[80px] rounded-xl bg-black/60 flex items-center justify-center text-white font-bold text-lg flex-shrink-0 hover:bg-black/80 transition-colors"
+            >
+              +{images.length - 5}
+            </button>
           )}
         </div>
       )}
@@ -216,18 +225,14 @@ export function Excursions() {
               <div className="relative w-full lg:w-1/2 p-4 md:p-5">
                 <ImageGallery 
                   images={excursion.images} 
-                  alt={t(`excursion.${excursion.id}.name`)} 
+                  alt={t(`excursion.${excursion.id}.name`)}
+                  price={excursion.price}
+                  language={language}
                 />
               </div>
 
-              {/* Content */}
+{/* Content */}
               <div className="flex-1 p-8 md:p-10 lg:p-12 flex flex-col justify-center">
-                {/* Price Badge */}
-                <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4 w-fit">
-                  <span className="text-sm">{language === "fr" ? "A partir de" : "From"}</span>
-                  <span className="font-bold text-xl">{excursion.price}€</span>
-                </div>
-
                 {/* Title */}
                 <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
                   {t(`excursion.${excursion.id}.name`)}
@@ -252,7 +257,7 @@ export function Excursions() {
                     className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] text-white font-semibold rounded-full hover:brightness-110 transition-all shadow-md"
                   >
                     <MessageCircle className="w-5 h-5" />
-                    {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
+                    {language === "fr" ? "Reserver sur WhatsApp" : "Book on WhatsApp"}
                   </button>
                 </div>
               </div>
