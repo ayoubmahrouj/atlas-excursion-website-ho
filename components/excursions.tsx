@@ -59,10 +59,15 @@ const excursions = [
     price: "85" 
   },
   { 
-    id: "takerkoust", 
+    id: "ouirgane", 
     images: [
-      "/excursions/ouirgane-3.jpg",
+      "/excursions/ouirgane-1.jpg",
       "/excursions/ouirgane-2.jpg",
+      "/excursions/ouirgane-3.jpg",
+      "/excursions/ouirgane-4.jpg",
+      "/excursions/ouirgane-5.jpg",
+      "/excursions/ouirgane-6.jpg",
+      "/excursions/ouirgane-7.jpg",
     ], 
     price: "85" 
   },

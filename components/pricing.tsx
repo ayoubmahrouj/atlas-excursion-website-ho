@@ -64,13 +64,14 @@ export function Pricing() {
       ]
     },
     {
-      name: language === "fr" ? "Lac de Lalla Takerkoust" : "Lalla Takerkoust Lake",
+      name: language === "fr" ? "Vallee d'Ouirgane" : "Ouirgane Valley",
       price: "85",
       description: language === "fr"
-        ? "Depart 9h - Retour 17h. Dejeuner au choix et a la charge du client."
-        : "Departure 9am - Return 5pm. Lunch at client's choice and expense.",
+        ? "Depart 9h - Retour 17h. Lac, VTT, dejeuner berbere et paysages de montagne."
+        : "Departure 9am - Return 5pm. Lake, mountain biking, Berber lunch and mountain scenery.",
       options: [
-        { name: language === "fr" ? "Quad / personne / 2h" : "Quad / person / 2h", price: "+45" },
+        { name: language === "fr" ? "VTT / personne" : "Mountain bike / person", price: "+30" },
+        { name: language === "fr" ? "Dejeuner berbere / personne" : "Berber lunch / person", price: "+20" },
       ]
     },
     {
