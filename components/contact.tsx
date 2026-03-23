@@ -63,13 +63,13 @@ export function Contact() {
           {/* Email */}
           <a
             href="mailto:hichamaittadrart9@gmail.com"
-            className="bg-blue-600 rounded-3xl p-8 text-center hover:brightness-110 transition-all shadow-lg group"
+            className="bg-[#0A0A0A] rounded-3xl p-8 text-center hover:brightness-110 transition-all shadow-lg group border border-white/10"
           >
-            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
-              <Mail className="w-8 h-8 text-white" />
+            <div className="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+              <Mail className="w-8 h-8 text-primary" />
             </div>
             <div className="text-white font-bold text-lg mb-2">Email</div>
-            <div className="text-white/80 text-sm">hichamaittadrart9@gmail.com</div>
+            <div className="text-white/80 text-sm break-all">hichamaittadrart9@gmail.com</div>
           </a>
 
           {/* Instagram */}
