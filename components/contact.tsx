@@ -50,14 +50,14 @@ export function Contact() {
 
           {/* Phone */}
           <a
-            href="tel:+212657193326"
+            href="tel:+212667102024"
             className="bg-primary rounded-3xl p-8 text-center hover:brightness-110 transition-all shadow-lg group"
           >
             <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
               <Phone className="w-8 h-8 text-white" />
             </div>
             <div className="text-white font-bold text-lg mb-2">{language === "fr" ? "Telephone" : "Phone"}</div>
-            <div className="text-white/80">+212 657 193 326</div>
+            <div className="text-white/80">+212 667 102 024</div>
           </a>
 
           {/* Instagram */}

@@ -116,7 +116,7 @@ export function Footer() {
                 <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
                   <Phone className="w-5 h-5 text-primary" />
                 </div>
-                <span>+212 657 193 326</span>
+                <span>+212 667 102 024</span>
               </li>
               <li className="flex items-center gap-4 text-white/50">
                 <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">

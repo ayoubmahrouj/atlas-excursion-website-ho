@@ -124,67 +124,71 @@ export function Pricing() {
   ]
 
   return (
-    <section id="tarifs" className="py-20 md:py-28 bg-secondary">
+    <section id="tarifs" className="py-20 md:py-28 bg-[#0A0A0A]">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="bg-[#0A0A0A] rounded-3xl p-10 md:p-16 text-center mb-14">
+        <div className="text-center mb-14">
           <div className="inline-block bg-primary/20 text-primary text-xs font-bold tracking-wider px-5 py-2 rounded-full mb-5 uppercase">
             {language === "fr" ? "Excursions Privees" : "Private Excursions"}
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-bold text-white mb-4">
             {language === "fr" ? "Nos Tarifs Detailles" : "Our Detailed Rates"}
           </h2>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">
+          <p className="text-white/70 text-lg max-w-2xl mx-auto">
             {language === "fr" 
-              ? "Transfert jusqu'a 4 personnes inclus. A regler en especes."
-              : "Transfer for up to 4 persons included. Payable in cash."}
+              ? "Transfert jusqu'a 4 personnes inclus. A regler en especes au Riad."
+              : "Transfer for up to 4 persons included. Payable in cash at Riad."}
           </p>
         </div>
 
-        {/* Pricing Table */}
-        <div className="max-w-4xl mx-auto bg-[#0A0A0A] rounded-3xl overflow-hidden border border-white/10">
+        {/* Pricing Table - Document Style */}
+        <div className="max-w-4xl mx-auto bg-white rounded-2xl overflow-hidden shadow-2xl">
           {/* Table Header */}
-          <div className="bg-primary p-6 flex justify-between items-center">
-            <h3 className="font-display text-xl font-bold text-white">
-              {language === "fr" ? "Excursions Privees" : "Private Excursions"}
+          <div className="bg-[#0A0A0A] p-6 border-b-4 border-primary">
+            <h3 className="font-display text-2xl font-bold text-white text-center tracking-wide">
+              {language === "fr" ? "EXCURSIONS PRIVEES" : "PRIVATE EXCURSIONS"}
             </h3>
-            <span className="text-white/80 text-sm">
-              {language === "fr" ? "Jusqu'a 4 pers" : "Up to 4 pax"}
-            </span>
+            <p className="text-white/60 text-sm text-center mt-2">
+              {language === "fr" ? "Transfert jusqu'a 4 personnes" : "Transfer up to 4 persons"}
+            </p>
           </div>
 
           {/* Excursion Rows */}
-          <div className="divide-y divide-white/10">
+          <div className="divide-y divide-gray-200">
             {excursions.map((excursion, idx) => (
-              <div key={idx} className="p-5">
+              <div key={idx} className="p-6 hover:bg-gray-50 transition-colors">
                 {/* Main Row */}
                 <div 
                   className={`flex justify-between items-start ${excursion.options ? 'cursor-pointer' : ''}`}
                   onClick={() => excursion.options && toggleExpand(excursion.name)}
                 >
                   <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <h4 className="text-white font-semibold text-lg">{excursion.name}</h4>
+                    <div className="flex items-center gap-3">
+                      <h4 className="text-[#0A0A0A] font-bold text-lg">{excursion.name}</h4>
                       {excursion.options && (
-                        expandedItems.includes(excursion.name) 
-                          ? <ChevronUp className="w-4 h-4 text-primary" />
-                          : <ChevronDown className="w-4 h-4 text-primary" />
+                        <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
+                          {expandedItems.includes(excursion.name) 
+                            ? <ChevronUp className="w-4 h-4 inline" />
+                            : <ChevronDown className="w-4 h-4 inline" />
+                          }
+                          {language === "fr" ? " Options" : " Options"}
+                        </span>
                       )}
                     </div>
                     {excursion.description && (
-                      <p className="text-white/50 text-sm mt-1">{excursion.description}</p>
+                      <p className="text-gray-600 text-sm mt-2 leading-relaxed">{excursion.description}</p>
                     )}
                   </div>
-                  <span className="text-primary font-bold text-xl ml-4">{excursion.price}€</span>
+                  <span className="text-primary font-bold text-2xl ml-6">{excursion.price}€</span>
                 </div>
 
                 {/* Options (expandable) */}
                 {excursion.options && expandedItems.includes(excursion.name) && (
-                  <div className="mt-4 ml-4 space-y-2 border-l-2 border-primary/30 pl-4">
+                  <div className="mt-5 bg-gray-100 rounded-xl p-4 space-y-3">
                     {excursion.options.map((option, optIdx) => (
-                      <div key={optIdx} className="flex justify-between items-center">
-                        <span className="text-white/60 text-sm">{option.name}</span>
-                        <span className="text-primary/80 font-medium">{option.price}€</span>
+                      <div key={optIdx} className="flex justify-between items-center py-2 border-b border-gray-200 last:border-b-0">
+                        <span className="text-gray-700 text-sm">- {option.name}</span>
+                        <span className="text-primary font-semibold">{option.price}€</span>
                       </div>
                     ))}
                   </div>
@@ -194,12 +198,12 @@ export function Pricing() {
           </div>
 
           {/* CTA Button */}
-          <div className="p-6 border-t border-white/10">
+          <div className="p-6 bg-gray-50 border-t border-gray-200">
             <button
               onClick={() => handleWhatsApp(language === "fr" ? "une excursion" : "an excursion")}
-              className="w-full px-6 py-4 bg-[#25D366] text-white font-semibold rounded-full flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-md"
+              className="w-full px-6 py-4 bg-[#25D366] text-white font-bold rounded-full flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-lg text-lg"
             >
-              <MessageCircle className="w-5 h-5" />
+              <MessageCircle className="w-6 h-6" />
               {language === "fr" ? "Reserver via WhatsApp" : "Book via WhatsApp"}
             </button>
           </div>
