@@ -248,7 +248,7 @@ const translations = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("fr")
+  const [language, setLanguage] = useState<Language>("en")
 
   useEffect(() => {
     const saved = localStorage.getItem("atlas-language") as Language

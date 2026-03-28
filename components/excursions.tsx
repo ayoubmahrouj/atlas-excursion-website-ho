@@ -138,10 +138,15 @@ function ImageGallery({ images, alt, price, language }: { images: string[], alt:
           className="object-cover transition-opacity duration-300"
         />
         
-        {/* Price Badge - Top Left */}
-        <div className="absolute top-4 left-4 bg-primary text-white px-4 py-2 rounded-xl shadow-lg">
-          <span className="text-xs opacity-80 block">{language === "fr" ? "A partir de" : "From"}</span>
-          <span className="font-bold text-xl">{price}€</span>
+        {/* Private Badge - Top Left */}
+        <div className="absolute top-4 left-4 flex flex-col gap-2">
+          <div className="bg-green-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-lg">
+            {language === "fr" ? "Prive" : "Private"}
+          </div>
+          <div className="bg-primary text-white px-4 py-2 rounded-xl shadow-lg">
+            <span className="text-xs opacity-80 block">{language === "fr" ? "A partir de" : "From"}</span>
+            <span className="font-bold text-xl">{price}€</span>
+          </div>
         </div>
         
         {/* Image Counter Badge - Bottom Right */}
@@ -201,16 +206,16 @@ export function Excursions() {
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <div className="inline-block bg-primary/10 text-primary text-xs font-bold tracking-wider px-5 py-2 rounded-full mb-5 uppercase">
-            {language === "fr" ? "Nos Meilleures Excursions" : "Our Best Excursions"}
+          <div className="inline-block bg-green-600 text-white text-xs font-bold tracking-wider px-5 py-2 rounded-full mb-5 uppercase">
+            {language === "fr" ? "Excursions Privees" : "Private Excursions"}
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
-            {language === "fr" ? "Excursions Populaires" : "Popular Excursions"}
+            {language === "fr" ? "Excursions Privees" : "Private Excursions"}
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             {language === "fr" 
-              ? "Decouvrez les merveilles du Maroc avec nos excursions privees"
-              : "Discover the wonders of Morocco with our private excursions"}
+              ? "Transport prive jusqu'a 4 personnes - Pas de ramassage partage"
+              : "Private transport for up to 4 people - No shared pickup"}
           </p>
         </div>
 
