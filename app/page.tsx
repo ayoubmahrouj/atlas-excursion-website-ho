@@ -1,5 +1,4 @@
-"use client"
-
+import { getContent } from "@/lib/content"
 import { LanguageProvider } from "@/lib/language-context"
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
@@ -10,9 +9,13 @@ import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 
-export default function Home() {
+export const dynamic = "force-dynamic"
+
+export default async function Home() {
+  const content = await getContent()
+
   return (
-    <LanguageProvider>
+    <LanguageProvider content={content}>
       <main className="min-h-screen bg-background">
         <Header />
         <Hero />

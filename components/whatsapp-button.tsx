@@ -3,16 +3,17 @@
 import { MessageCircle } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
-const WHATSAPP_NUMBER = "212657193326"
-
 export function WhatsAppButton() {
-  const { language } = useLanguage()
+  const { language, content } = useLanguage()
 
   const handleClick = () => {
     const message = language === "fr"
       ? "Bonjour, je souhaite plus d'informations sur vos excursions."
       : "Hello, I would like more information about your tours."
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank")
+    window.open(
+      `https://wa.me/${content.site.whatsapp}?text=${encodeURIComponent(message)}`,
+      "_blank"
+    )
   }
 
   return (

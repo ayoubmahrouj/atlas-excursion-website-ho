@@ -14,5 +14,11 @@ next.user-config.*
 # Common ignores
 node_modules/
 .next/
+next-env.d.ts
+*.tsbuildinfo
 .DS_Store
 .vercel
+
+# Uploaded images (added from the admin panel)
+data/uploads/*
+!data/uploads/.gitkeep

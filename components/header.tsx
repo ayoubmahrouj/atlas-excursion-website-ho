@@ -6,12 +6,11 @@ import Image from "next/image"
 import { Menu, X, Globe, MessageCircle } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
-const WHATSAPP_NUMBER = "212657193326"
-
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const { language, setLanguage } = useLanguage()
+  const { language, setLanguage, content } = useLanguage()
+  const site = content.site
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,7 +31,7 @@ export function Header() {
     const message = language === "fr"
       ? "Bonjour, je souhaite reserver une excursion."
       : "Hello, I would like to book an excursion."
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank")
+    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`, "_blank")
   }
 
   return (
@@ -46,8 +45,8 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <Image
-              src="/logo.jpeg"
-              alt="Atlas Excursion Tours"
+              src={site.logo}
+              alt={site.brand}
               width={140}
               height={70}
               className="h-12 md:h-14 w-auto"

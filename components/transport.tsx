@@ -1,36 +1,24 @@
 "use client"
 
 import Image from "next/image"
-import { ArrowRight, Shield, Clock, Star, Car } from "lucide-react"
+import { ArrowRight, Clock, Star, Car } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
-const WHATSAPP_NUMBER = "212657193326"
-
 export function Transport() {
-  const { t, language } = useLanguage()
+  const { t, language, content } = useLanguage()
+  const { transport, site } = content
 
   const handleWhatsApp = () => {
-    const message = t("transport.whatsapp")
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
-    window.open(url, "_blank")
+    const message = language === "fr"
+      ? `Bonjour, je souhaite réserver un transport privé avec ${site.brand}.`
+      : `Hello, I would like to book private transport with ${site.brand}.`
+    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`, "_blank")
   }
 
   const features = [
-    {
-      icon: Car,
-      title: t("transport.features.comfort"),
-      desc: t("transport.features.comfort.desc"),
-    },
-    {
-      icon: Star,
-      title: t("transport.features.driver"),
-      desc: t("transport.features.driver.desc"),
-    },
-    {
-      icon: Clock,
-      title: t("transport.features.available"),
-      desc: t("transport.features.available.desc"),
-    },
+    { icon: Car, title: t("transport.features.comfort"), desc: t("transport.features.comfort.desc") },
+    { icon: Star, title: t("transport.features.driver"), desc: t("transport.features.driver.desc") },
+    { icon: Clock, title: t("transport.features.available"), desc: t("transport.features.available.desc") },
   ]
 
   return (
@@ -40,21 +28,14 @@ export function Transport() {
           {/* Image Side */}
           <div className="relative order-2 lg:order-1">
             <div className="relative aspect-[4/3] overflow-hidden parallax-container shadow-2xl">
-              <Image
-                src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1200&q=80"
-                alt="Mercedes V-Class VIP Transport"
-                fill
-                className="object-cover"
-              />
+              <Image src={transport.image} alt={transport.title[language]} fill className="object-cover" />
             </div>
-            
+
             {/* Floating Badge */}
             <div className="absolute -bottom-8 -right-8 lg:-right-12 bg-foreground text-background p-8 shadow-2xl">
               <div className="text-center">
                 <div className="font-display text-4xl font-medium">24/7</div>
-                <div className="text-sm text-background/70 mt-1 tracking-wide">
-                  {language === "fr" ? "Service" : "Service"}
-                </div>
+                <div className="text-sm text-background/70 mt-1 tracking-wide">Service</div>
               </div>
             </div>
 
@@ -67,22 +48,22 @@ export function Transport() {
             <div>
               <div className="gold-line mb-6" />
               <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground">
-                {language === "fr" ? "Transport Premium" : "Premium Transport"}
+                {transport.badge[language]}
               </span>
               <h2 className="font-display text-4xl lg:text-5xl xl:text-6xl mt-4 tracking-tight">
-                {t("transport.title")}
+                {transport.title[language]}
               </h2>
             </div>
 
             <p className="text-lg text-muted-foreground leading-relaxed">
-              {t("transport.desc")}
+              {transport.desc[language]}
             </p>
 
             {/* Features */}
             <div className="space-y-6 pt-4">
               {features.map((feature, index) => (
-                <div 
-                  key={index} 
+                <div
+                  key={index}
                   className="flex items-start gap-5 p-5 bg-background border border-border hover:border-accent transition-colors card-glow"
                 >
                   <div className="w-12 h-12 bg-accent/10 flex items-center justify-center flex-shrink-0">

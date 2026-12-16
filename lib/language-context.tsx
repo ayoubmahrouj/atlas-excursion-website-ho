@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
+import type { SiteContent } from "./content-types"
 
 type Language = "fr" | "en"
 
@@ -8,6 +9,7 @@ interface LanguageContextType {
   language: Language
   setLanguage: (lang: Language) => void
   t: (key: string) => string
+  content: SiteContent
 }
 
 const translations = {
@@ -247,7 +249,7 @@ const translations = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({ children, content }: { children: ReactNode; content: SiteContent }) {
   const [language, setLanguage] = useState<Language>("en")
 
   useEffect(() => {
@@ -267,7 +269,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, t, content }}>
       {children}
     </LanguageContext.Provider>
   )
@@ -279,4 +281,8 @@ export function useLanguage() {
     throw new Error("useLanguage must be used within a LanguageProvider")
   }
   return context
+}
+
+export function useContent(): SiteContent {
+  return useLanguage().content
 }

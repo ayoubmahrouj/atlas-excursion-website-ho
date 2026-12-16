@@ -1,0 +1,371 @@
+{
+  "site": {
+    "brand": "Atlas Excursion Tours",
+    "logo": "/logo.jpeg",
+    "whatsapp": "212657193326",
+    "phone": "+212 667 102 024",
+    "email": "hichamaittadrart9@gmail.com",
+    "instagramUrl": "https://www.instagram.com/atlas_excursion_tours",
+    "instagramHandle": "@atlas_excursion_tours",
+    "location": {
+      "fr": "Marrakech, Maroc",
+      "en": "Marrakech, Morocco"
+    }
+  },
+  "hero": {
+    "bg": "/hero-bg.jpg",
+    "badge": {
+      "fr": "EXCURSIONS PREMIUM",
+      "en": "PREMIUM EXCURSIONS"
+    },
+    "titleLine1": {
+      "fr": "Excursions & Aventures au",
+      "en": "Excursions & Adventures in"
+    },
+    "titleLine2": {
+      "fr": "Désert depuis Marrakech",
+      "en": "the Desert from Marrakech"
+    },
+    "subtitle": {
+      "fr": "Services de transport premium et excursions inoubliables au départ de Marrakech.",
+      "en": "Premium transport services and unforgettable excursions departing from Marrakech."
+    },
+    "ctaExcursions": {
+      "fr": "Voir les Excursions",
+      "en": "View Excursions"
+    },
+    "ctaWhatsapp": {
+      "fr": "Contacter sur WhatsApp",
+      "en": "Contact on WhatsApp"
+    }
+  },
+  "stats": [
+    { "value": "10+", "label": { "fr": "Excursions", "en": "Excursions" } },
+    { "value": "5000+", "label": { "fr": "Clients Satisfaits", "en": "Happy Clients" } },
+    { "value": "24/7", "label": { "fr": "Disponibilité", "en": "Availability" } },
+    { "value": "100%", "label": { "fr": "Satisfaction", "en": "Satisfaction" } }
+  ],
+  "excursionsIntro": {
+    "badge": { "fr": "Excursions Privées", "en": "Private Excursions" },
+    "title": { "fr": "Excursions Privées", "en": "Private Excursions" },
+    "subtitle": {
+      "fr": "Transport privé jusqu'à 4 personnes - Pas de ramassage partagé",
+      "en": "Private transport for up to 4 people - No shared pickup"
+    },
+    "badgePrivate": { "fr": "Privé", "en": "Private" },
+    "fromLabel": { "fr": "À partir de", "en": "From" },
+    "bookLabel": { "fr": "Réserver sur WhatsApp", "en": "Book on WhatsApp" }
+  },
+  "excursions": [
+    {
+      "id": "essaouira",
+      "price": "130",
+      "active": true,
+      "name": { "fr": "Essaouira", "en": "Essaouira" },
+      "desc": {
+        "fr": "Ville côtière historique avec ses remparts, sa médina et son port de pêche pittoresque.",
+        "en": "Historic coastal town with its ramparts, medina and picturesque fishing port."
+      },
+      "images": [
+        "/excursions/essaouira-1.jpg",
+        "/excursions/essaouira-2.jpg",
+        "/excursions/essaouira-3.jpg",
+        "/excursions/essaouira-4.jpg",
+        "/excursions/essaouira-5.jpg"
+      ]
+    },
+    {
+      "id": "ouzoud",
+      "price": "130",
+      "active": true,
+      "name": { "fr": "Cascades d'Ouzoud", "en": "Ouzoud Waterfalls" },
+      "desc": {
+        "fr": "Les plus hautes cascades d'Afrique du Nord dans un cadre naturel époustouflant.",
+        "en": "The highest waterfalls in North Africa in a stunning natural setting."
+      },
+      "images": [
+        "/excursions/ouzoud-1.jpg",
+        "/excursions/ouzoud-2.jpg",
+        "/excursions/ouzoud-3.jpg",
+        "/excursions/ouzoud-4.jpg",
+        "/excursions/ouzoud-5.jpg",
+        "/excursions/ouzoud-6.jpg"
+      ]
+    },
+    {
+      "id": "ourika",
+      "price": "80",
+      "active": true,
+      "name": { "fr": "Vallée de l'Ourika", "en": "Ourika Valley" },
+      "desc": {
+        "fr": "Explorez les cascades majestueuses et les villages berbères authentiques de l'Atlas.",
+        "en": "Explore the majestic waterfalls and authentic Berber villages of the Atlas."
+      },
+      "images": [
+        "/excursions/ourika-1.jpg",
+        "/excursions/ourika-2.jpg",
+        "/excursions/ourika-3.jpg",
+        "/excursions/ourika-4.jpg",
+        "/excursions/ourika-5.jpg",
+        "/excursions/ourika-6.jpg",
+        "/excursions/ourika-7.jpg",
+        "/excursions/ourika-8.jpg",
+        "/excursions/ourika-9.jpg"
+      ]
+    },
+    {
+      "id": "imlil",
+      "price": "85",
+      "active": true,
+      "name": { "fr": "Vallée d'Imlil", "en": "Imlil Valley" },
+      "desc": {
+        "fr": "Randonnée au cœur du Haut Atlas. Villages berbères authentiques, terrasses verdoyantes et vues spectaculaires sur le Toubkal.",
+        "en": "Hiking in the heart of the High Atlas. Authentic Berber villages, green terraces and spectacular views of Mount Toubkal."
+      },
+      "images": [
+        "/excursions/imlil-1.jpg",
+        "/excursions/imlil-2.jpg",
+        "/excursions/imlil-3.jpg",
+        "/excursions/imlil-4.jpg",
+        "/excursions/imlil-5.jpg",
+        "/excursions/imlil-6.jpg"
+      ]
+    },
+    {
+      "id": "ouirgane",
+      "price": "85",
+      "active": true,
+      "name": { "fr": "Vallée d'Ouirgane", "en": "Ouirgane Valley" },
+      "desc": {
+        "fr": "Échappée nature dans la vallée d'Ouirgane. Lac pittoresque, randonnée VTT, déjeuner berbère traditionnel et paysages de montagne à couper le souffle.",
+        "en": "Nature escape in the Ouirgane valley. Picturesque lake, mountain biking, traditional Berber lunch and breathtaking mountain scenery."
+      },
+      "images": [
+        "/excursions/ouirgane-1.jpg",
+        "/excursions/ouirgane-2.jpg",
+        "/excursions/ouirgane-3.jpg",
+        "/excursions/ouirgane-4.jpg",
+        "/excursions/ouirgane-5.jpg",
+        "/excursions/ouirgane-6.jpg",
+        "/excursions/ouirgane-7.jpg"
+      ]
+    },
+    {
+      "id": "3vallees",
+      "price": "150",
+      "active": true,
+      "name": { "fr": "Les 3 Vallées", "en": "The 3 Valleys" },
+      "desc": {
+        "fr": "Circuit complet : Ourika - Asni - Moulay Brahim - Plateau de Kik - Lac Lalla Takerkoust. Une journée de découverte inoubliable.",
+        "en": "Complete circuit: Ourika - Asni - Moulay Brahim - Kik Plateau - Lalla Takerkoust Lake. An unforgettable day of discovery."
+      },
+      "images": [
+        "/excursions/ourika-1.jpg",
+        "/excursions/ouirgane-3.jpg",
+        "/excursions/imlil-3.jpg"
+      ]
+    },
+    {
+      "id": "agafay",
+      "price": "75",
+      "active": true,
+      "name": { "fr": "Désert d'Agafay", "en": "Agafay Desert" },
+      "desc": {
+        "fr": "Vivez la magie du désert aux portes de Marrakech. Dîner sous les étoiles et coucher de soleil spectaculaire.",
+        "en": "Experience the magic of the desert at the gates of Marrakech. Dinner under the stars and spectacular sunset."
+      },
+      "images": [
+        "/excursions/agafay-5.jpg",
+        "/excursions/agafay-1.jpg",
+        "/excursions/agafay-2.jpg",
+        "/excursions/agafay-3.jpg",
+        "/excursions/agafay-4.jpg"
+      ]
+    },
+    {
+      "id": "palmeraie",
+      "price": "50",
+      "active": true,
+      "name": { "fr": "La Palmeraie", "en": "La Palmeraie" },
+      "desc": {
+        "fr": "Balade en quad ou à dos de chameau dans la palmeraie légendaire de Marrakech.",
+        "en": "Quad or camel ride through the legendary palm grove of Marrakech."
+      },
+      "images": ["/excursions/palmeraie.jpg"]
+    },
+    {
+      "id": "ouarzazate",
+      "price": "120",
+      "active": true,
+      "name": { "fr": "Ouarzazate & Aït Ben Haddou", "en": "Ouarzazate & Ait Ben Haddou" },
+      "desc": {
+        "fr": "Découvrez la porte du désert et le célèbre ksar d'Aït Ben Haddou classé au patrimoine mondial de l'UNESCO. Décor de nombreux films hollywoodiens.",
+        "en": "Discover the gateway to the desert and the famous Ait Ben Haddou ksar, a UNESCO World Heritage site. Filming location for many Hollywood movies."
+      },
+      "images": [
+        "/excursions/ouarzazate-5.jpg",
+        "/excursions/ouarzazate-1.jpg",
+        "/excursions/ouarzazate-2.jpg",
+        "/excursions/ouarzazate-3.jpg",
+        "/excursions/ouarzazate-4.jpg",
+        "/excursions/ouarzazate-6.jpg"
+      ]
+    },
+    {
+      "id": "merzouga",
+      "price": "180",
+      "active": true,
+      "name": { "fr": "Désert de Merzouga", "en": "Merzouga Desert" },
+      "desc": {
+        "fr": "Aventure épique dans les dunes de l'Erg Chebbi. Balade à dos de chameau, bivouac sous les étoiles et lever de soleil magique.",
+        "en": "Epic adventure in the Erg Chebbi dunes. Camel ride, bivouac under the stars and magical sunrise."
+      },
+      "images": [
+        "/excursions/merzouga-1.jpg",
+        "/excursions/merzouga-2.jpg",
+        "/excursions/merzouga-3.jpg",
+        "/excursions/merzouga-4.jpg",
+        "/excursions/merzouga-5.jpg",
+        "/excursions/merzouga-6.jpg",
+        "/excursions/merzouga-7.jpg",
+        "/excursions/merzouga-8.jpg",
+        "/excursions/merzouga-9.jpg",
+        "/excursions/merzouga-10.jpg",
+        "/excursions/merzouga-11.jpg",
+        "/excursions/merzouga-12.jpg"
+      ]
+    }
+  ],
+  "pricing": {
+    "badge": { "fr": "Nos Tarifs", "en": "Our Rates" },
+    "title": { "fr": "Nos Tarifs Détaillés", "en": "Our Detailed Rates" },
+    "subtitle": {
+      "fr": "Des offres transparentes adaptées à la taille de votre groupe",
+      "en": "Transparent offers adapted to your group size"
+    },
+    "fromLabel": { "fr": "À partir de", "en": "From" },
+    "bookLabel": { "fr": "Réserver", "en": "Book Now" },
+    "categories": [
+      {
+        "icon": "plane",
+        "title": { "fr": "Transferts Aéroport & Ville", "en": "Airport & City Transfers" },
+        "startPrice": "10",
+        "services": [
+          { "name": { "fr": "Aéroport / Médina ou Guéliz", "en": "Airport / Medina or Gueliz" }, "price": "10" },
+          { "name": { "fr": "Marrakech - Casablanca", "en": "Marrakech - Casablanca" }, "price": "140" },
+          { "name": { "fr": "Agafay Transfer", "en": "Agafay Transfer" }, "price": "50" },
+          { "name": { "fr": "Agafay Soirée", "en": "Agafay Evening" }, "price": "70" }
+        ]
+      },
+      {
+        "icon": "car",
+        "title": { "fr": "Transferts Régionaux", "en": "Regional Transfers" },
+        "startPrice": "110",
+        "services": [
+          { "name": { "fr": "Marrakech - Casablanca", "en": "Marrakech - Casablanca" }, "price": "140" },
+          { "name": { "fr": "Les 3 Vallées", "en": "3 Valleys" }, "price": "150" },
+          { "name": { "fr": "Essaouira", "en": "Essaouira" }, "price": "130" },
+          { "name": { "fr": "Ouarzazate", "en": "Ouarzazate" }, "price": "130" },
+          { "name": { "fr": "Agadir", "en": "Agadir" }, "price": "150" },
+          { "name": { "fr": "Rabat", "en": "Rabat" }, "price": "190" }
+        ]
+      },
+      {
+        "icon": "mountain",
+        "title": { "fr": "Excursions & Tours", "en": "Excursions & Tours" },
+        "startPrice": "50",
+        "services": [
+          { "name": { "fr": "La Palmeraie", "en": "La Palmeraie" }, "price": "50" },
+          { "name": { "fr": "Désert d'Agafay", "en": "Agafay Desert" }, "price": "75" },
+          { "name": { "fr": "Vallée de l'Ourika", "en": "Ourika Valley" }, "price": "80" },
+          { "name": { "fr": "Vallée d'Imlil", "en": "Imlil Valley" }, "price": "85" },
+          { "name": { "fr": "Vallée d'Ouirgane", "en": "Ouirgane Valley" }, "price": "85" },
+          { "name": { "fr": "Cascades d'Ouzoud", "en": "Ouzoud Waterfalls" }, "price": "130" },
+          { "name": { "fr": "Essaouira", "en": "Essaouira" }, "price": "130" },
+          { "name": { "fr": "Les 3 Vallées", "en": "The 3 Valleys" }, "price": "150" }
+        ]
+      }
+    ]
+  },
+  "reviews": {
+    "badge": { "fr": "Témoignages", "en": "Testimonials" },
+    "title": { "fr": "Témoignages de nos Clients", "en": "Client Testimonials" },
+    "subtitle": {
+      "fr": "Ce que nos clients disent de nos services",
+      "en": "What our clients say about our services"
+    },
+    "items": [
+      {
+        "name": "Sophie Martin",
+        "location": "Paris, France",
+        "rating": 5,
+        "text": {
+          "fr": "Excellent service ! Notre chauffeur était ponctuel, professionnel et très agréable. L'excursion à Essaouira était parfaite. Je recommande vivement !",
+          "en": "Excellent service! Our driver was punctual, professional and very pleasant. The trip to Essaouira was perfect. Highly recommend!"
+        }
+      },
+      {
+        "name": "Jean-Pierre Dubois",
+        "location": "Lyon, France",
+        "rating": 5,
+        "text": {
+          "fr": "Nous avons réservé le désert d'Agafay au coucher du soleil. Une expérience magique avec un service impeccable. Mercedes très confortable.",
+          "en": "We booked the Agafay desert at sunset. A magical experience with impeccable service. Very comfortable Mercedes."
+        }
+      },
+      {
+        "name": "Marie Lefèvre",
+        "location": "Bruxelles, Belgique",
+        "rating": 5,
+        "text": {
+          "fr": "Transport VIP de l'aéroport à l'hôtel, puis excursion privée aux cascades d'Ouzoud. Tout était parfait du début à la fin !",
+          "en": "VIP transport from airport to hotel, then private tour to Ouzoud waterfalls. Everything was perfect from start to finish!"
+        }
+      },
+      {
+        "name": "Thomas Schmidt",
+        "location": "Berlin, Germany",
+        "rating": 5,
+        "text": {
+          "fr": "Service de qualité supérieure. Le chauffeur parlait français et anglais parfaitement. Excursion dans la vallée de l'Ourika inoubliable.",
+          "en": "Superior quality service. The driver spoke French and English perfectly. Unforgettable trip to the Ourika Valley."
+        }
+      },
+      {
+        "name": "Isabella Rossi",
+        "location": "Roma, Italia",
+        "rating": 5,
+        "text": {
+          "fr": "Très bon rapport qualité-prix. Le véhicule était luxueux et propre. Notre excursion à Ouarzazate était fantastique !",
+          "en": "Great value for money. The vehicle was luxurious and clean. Our excursion to Ouarzazate was fantastic!"
+        }
+      },
+      {
+        "name": "Carlos Rodriguez",
+        "location": "Madrid, España",
+        "rating": 5,
+        "text": {
+          "fr": "Le meilleur service de transport à Marrakech ! Chauffeur professionnel qui parle plusieurs langues. Une expérience inoubliable !",
+          "en": "The best transport service in Marrakech! Professional driver who speaks multiple languages. An unforgettable experience!"
+        }
+      }
+    ]
+  },
+  "transport": {
+    "badge": { "fr": "Transport Premium", "en": "Premium Transport" },
+    "title": { "fr": "Transport VIP", "en": "VIP Transport" },
+    "desc": {
+      "fr": "Voyagez avec élégance dans nos véhicules premium. Mercedes V-Class et vans VIP pour tous vos déplacements.",
+      "en": "Travel in elegance in our premium vehicles. Mercedes V-Class and VIP vans for all your journeys."
+    },
+    "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1200&q=80"
+  },
+  "contact": {
+    "badge": { "fr": "Contactez-nous", "en": "Contact Us" },
+    "title": { "fr": "Contactez-nous", "en": "Contact Us" },
+    "subtitle": {
+      "fr": "Nous sommes à votre disposition 24h/24 et 7j/7, Marrakech",
+      "en": "We are at your service 24/7, Marrakech"
+    }
+  }
+}
